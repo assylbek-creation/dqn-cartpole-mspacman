@@ -51,16 +51,20 @@ def play(net, n, eps=0.01, seed=0, sticky=None, device="cpu", record=False):
         obs, info = env.reset(seed=seed + i)
         s = stack.reset(pacman_frame(obs))
         lives = info["lives"]
-        ep = dict(score=0.0, q=[], qsa=[], a=[], r=[], life_lost=[])
+        ep = dict(score=0.0, q=[], qsa=[], a=[], r=[], life_lost=[], changed=[])
+        prev = pacman_frame(obs)
         done = False
         while not done:
             with torch.no_grad():
                 q = net(torch.as_tensor(s[None], device=device)).float().cpu().numpy()[0]
             a = int(rng.integers(9)) if rng.random() < eps else int(q.argmax())
             obs, r, te, tr, info = env.step(a)
-            s = stack.push(pacman_frame(obs))
+            f = pacman_frame(obs)
+            s = stack.push(f)
             ep["score"] += r
             if record:
+                ep["changed"].append(int((f != prev).sum()))
+                prev = f
                 ep["q"].append(float(q.max()))
                 ep["qsa"].append(float(q[a]))
                 ep["a"].append(a)
@@ -91,11 +95,19 @@ def random_scores(n, seed, policy="random"):
 
 def p1_baselines(runs, ckpt, out, n=500):
     res = {}
-    rnd = random_scores(n, 3_000_000)
-    res["random"] = dict(mean=float(rnd.mean()), std=float(rnd.std()), n=n)
-    for a in range(9):
-        s = random_scores(20, 3_100_000 + a * 100, policy=a)
-        res[f"always_{ACTIONS[a]}"] = dict(mean=float(s.mean()), std=float(s.std()), n=20)
+    cache = f"{out}/baseline_scores.json"
+    if os.path.exists(cache):
+        base = json.load(open(cache))
+    else:
+        base = {"random": random_scores(n, 3_000_000).tolist()}
+        for a in range(9):
+            base[f"always_{ACTIONS[a]}"] = random_scores(20, 3_100_000 + a * 100, policy=a).tolist()
+        json.dump(base, open(cache, "w"))
+    rnd = np.array(base["random"])
+    res["random"] = dict(mean=float(rnd.mean()), std=float(rnd.std()), n=len(rnd))
+    for k, v in base.items():
+        if k != "random":
+            res[k] = dict(mean=float(np.mean(v)), std=float(np.std(v)), n=len(v))
     for run in runs:
         ev = json.load(open(os.path.join(run, f"eval_{os.path.splitext(ckpt)[0]}.json")))
         s = np.array(ev["scores"], float)
@@ -121,6 +133,16 @@ def p1_baselines(runs, ckpt, out, n=500):
     fig.tight_layout()
     fig.savefig(f"{out}/p1_baselines.png", dpi=150)
     plt.close(fig)
+
+
+def baselines_only(out, n=500):
+    """Compute and cache the baseline scores (no trained network needed)."""
+    cache = f"{out}/baseline_scores.json"
+    base = {"random": random_scores(n, 3_000_000).tolist()}
+    for a in range(9):
+        base[f"always_{ACTIONS[a]}"] = random_scores(20, 3_100_000 + a * 100, policy=a).tolist()
+    json.dump(base, open(cache, "w"))
+    print("baselines:", {k: round(float(np.mean(v)), 1) for k, v in base.items()})
 
 
 def p2_trend(runs, out):
@@ -156,7 +178,7 @@ def p3_p4_p8(runs, ckpt, out, n=20, device="cpu"):
     for run, c in zip(runs, ["#4C72B0", "#C44E52", "#55A868", "#8172B3"]):
         net, _ = load_net(os.path.join(run, ckpt), device)
         eps_ = play(net, n, eps=0.01, seed=4_000_000, device=device, record=True)
-        q_all, g_all, windows, acts = [], [], [], []
+        q_all, g_all, windows, acts, chg = [], [], [], [], []
         for e in eps_:
             G = mc_returns(np.array(e["r"]), np.array(e["life_lost"]))
             # drop the last 300 steps of the episode only if it was truncated (no truncation here in practice)
@@ -167,6 +189,7 @@ def p3_p4_p8(runs, ckpt, out, n=20, device="cpu"):
             for t in np.nonzero(e["life_lost"])[0]:
                 if t - 80 >= 0 and t + 40 < len(q):
                     windows.append(q[t - 80:t + 40])
+                    chg.append(np.array(e["changed"][t - 80:t + 40]))
         Q, G = np.concatenate(q_all), np.concatenate(g_all)
         W = np.array(windows)
         counts = np.bincount(acts, minlength=9) / len(acts)
@@ -177,6 +200,9 @@ def p3_p4_p8(runs, ckpt, out, n=20, device="cpu"):
                         q_5_before=float(W[:, 75].mean()) if len(W) else None,
                         q_at_loss=float(W[:, 80].mean()) if len(W) else None,
                         q_20_after=float(W[:, 100].mean()) if len(W) else None,
+                        q_40_after=float(W[:, 119].mean()) if len(W) else None,
+                        q_curve=W.mean(0).round(3).tolist() if len(W) else None,
+                        changed_pixels_curve=np.mean(chg, 0).round(1).tolist() if len(W) else None,
                         action_freq={ACTIONS[i]: float(counts[i]) for i in range(9)},
                         action_entropy_bits=float(-(counts[counts > 0] * np.log2(counts[counts > 0])).sum()),
                         mean_score=float(np.mean([e["score"] for e in eps_])))
@@ -184,7 +210,16 @@ def p3_p4_p8(runs, ckpt, out, n=20, device="cpu"):
             t = np.arange(-80, 40)
             ax.plot(t, W.mean(0), color=c, lw=2, label=f"{os.path.basename(run)} ({len(W)} life losses)")
             ax.fill_between(t, np.percentile(W, 25, 0), np.percentile(W, 75, 0), color=c, alpha=0.15)
+            if run == runs[0]:
+                ax2 = ax.twinx()
+                ax2.plot(t, np.mean(chg, 0), color="gray", lw=0.8, ls=":")
+                ax2.set_ylabel("pixels changed vs previous frame (dotted, first run)", color="gray", fontsize=8)
+                ax2.tick_params(axis="y", colors="gray")
     ax.axvline(0, color="k", ls="--", lw=1)
+    ax.axvspan(-18, 0, color="#C44E52", alpha=0.07)
+    ax.axvspan(0, 30, color="gray", alpha=0.07)
+    ax.text(-17, ax.get_ylim()[1] * 0.97, "caught:\ndeath animation", fontsize=7, va="top")
+    ax.text(1, ax.get_ylim()[1] * 0.97, "respawn pause\n(no control)", fontsize=7, va="top")
     ax.set_xlabel("steps relative to the life loss (0 = step on which the life is lost)")
     ax.set_ylabel(r"$\max_a Q(s_t,a)$ (mean, IQR band)")
     ax.set_title("P4: Q-value around life losses (event-triggered average)")
@@ -287,6 +322,34 @@ def p9_saliency(run, ckpt, out, device="cpu"):
     fig.tight_layout()
     fig.savefig(f"{out}/p9_saliency_{os.path.basename(run)}.png", dpi=150)
     plt.close(fig)
+    # quantitative: share of the saliency mass within radius 8 (88x80 grid) of Ms Pac-Man, located by her
+    # RGB colour in the raw frame, divided by the share of the area of that disc (1 = no preference)
+    ratios = []
+    obs, _ = env.reset(seed=321)
+    s = stack.reset(pacman_frame(obs))
+    yy, xx = np.mgrid[0:88, 0:80]
+    for t in range(2000):
+        with torch.no_grad():
+            q = net(torch.as_tensor(s[None], device=device)).cpu().numpy()[0]
+        a = int(q.argmax()) if rng.random() > 0.01 else int(rng.integers(9))
+        if t % 10 == 0 and t > 80:
+            pm = (obs[1:176:2, ::2].astype(int).sum(2) == mspacman_color)
+            if pm.sum() >= 2:
+                cy, cx = np.argwhere(pm).mean(0)
+                x = torch.as_tensor(s[None], device=device).float().requires_grad_(True)
+                net.head(net.conv(x / 128.0)).max().backward()
+                sal = x.grad.abs().sum(1)[0].cpu().numpy()
+                disc = (yy - cy) ** 2 + (xx - cx) ** 2 <= 64
+                ratios.append(float((sal[disc].sum() / sal.sum()) / disc.mean()))
+        obs, _, te, tr, _ = env.step(a)
+        s = stack.push(pacman_frame(obs))
+        if te or tr:
+            break
+    res = dict(frames=len(ratios), mean_concentration_ratio=float(np.mean(ratios)),
+               median_concentration_ratio=float(np.median(ratios)),
+               frac_frames_ratio_gt_1=float(np.mean(np.array(ratios) > 1)))
+    print("P9", os.path.basename(run), res)
+    json.dump(res, open(f"{out}/p9_saliency_{os.path.basename(run)}.json", "w"), indent=1)
 
 
 def p10_first_steps(run, ckpt, out, device="cpu"):
@@ -306,8 +369,25 @@ def p10_first_steps(run, ckpt, out, device="cpu"):
         rows.append(dict(t=t, Q=[round(float(v), 3) for v in q], action=ACTIONS[a], reward=r, lives=info["lives"],
                          stack_shifted=bool(np.array_equal(prev[1:], s[:3])),
                          pixels_changed_newest_frame=int((s[3] != prev[3]).sum())))
-    print("P10", json.dumps(rows, indent=1))
-    json.dump(rows, open(f"{out}/p10_first_steps.json", "w"), indent=1)
+    # value during the no-control intro: the first reward comes at step 68 for any action, so the exact
+    # value of step t < 68 is gamma^(68-t) * V(s_68) (no reward in between)
+    Q = []
+    for ep in range(10):
+        obs, _ = env.reset(seed=ep)
+        s = stack.reset(pacman_frame(obs))
+        q = []
+        for t in range(80):
+            with torch.no_grad():
+                qq = net(torch.as_tensor(s[None], device=device)).cpu().numpy()[0]
+            q.append(float(qq.max()))
+            obs, _, _, _, _ = env.step(int(qq.argmax()))
+            s = stack.push(pacman_frame(obs))
+        Q.append(q)
+    Q = np.array(Q).mean(0)
+    intro = dict(first_reward_step=68, q_by_step={t: round(float(Q[t]), 2) for t in (0, 10, 30, 50, 66, 67, 68, 70)},
+                 consistent_value_by_step={t: round(float(0.99 ** (68 - t) * Q[68]), 2) for t in (0, 10, 30, 50, 66)})
+    print("P10", json.dumps(rows, indent=1), json.dumps(intro, indent=1))
+    json.dump(dict(first_steps=rows, intro_pause=intro), open(f"{out}/p10_first_steps.json", "w"), indent=1)
 
 
 if __name__ == "__main__":
@@ -322,7 +402,9 @@ if __name__ == "__main__":
     torch.set_num_threads(4)
     todo = a.only or ["p7", "p10", "p2", "p1", "p3", "p5", "p9"]
     for w in todo:
-        if w == "p1":
+        if w == "baselines":
+            baselines_only(a.out)
+        elif w == "p1":
             p1_baselines(a.runs, a.ckpt, a.out)
         elif w == "p2":
             p2_trend(a.runs, a.out)

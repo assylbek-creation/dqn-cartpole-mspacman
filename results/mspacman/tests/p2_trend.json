@@ -1,0 +1,12 @@
+{
+ "results/mspacman/dqn_s0": {
+  "episodes": 5000,
+  "first_k": 500,
+  "first_mean": 303.1,
+  "last_mean": 1884.3,
+  "mannwhitney_p": 7.779436857271813e-165,
+  "spearman_rho": 0.7963423060158292,
+  "spearman_p": 0.0,
+  "best_ma100": 1960.6999999999998
+ }
+}

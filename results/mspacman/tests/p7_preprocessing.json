@@ -1,0 +1,24 @@
+{
+ "distinct_colours_in_crop": 10,
+ "distinct_grey_values": 9,
+ "collisions": {
+  "-128": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    210,
+    164,
+    74
+   ]
+  ]
+ },
+ "min_value": -128,
+ "max_value": 27,
+ "extreme_white": 127,
+ "extreme_black": -128,
+ "mspacman_colour_value": -128,
+ "black_value": -128
+}

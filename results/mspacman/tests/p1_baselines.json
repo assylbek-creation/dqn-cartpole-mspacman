@@ -1,0 +1,62 @@
+{
+ "random": {
+  "mean": 257.2,
+  "std": 109.3899446932852,
+  "n": 500
+ },
+ "always_NOOP": {
+  "mean": 60.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_UP": {
+  "mean": 90.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_RIGHT": {
+  "mean": 60.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_LEFT": {
+  "mean": 60.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_DOWN": {
+  "mean": 70.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_UPRIGHT": {
+  "mean": 210.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_UPLEFT": {
+  "mean": 210.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_DOWNRIGHT": {
+  "mean": 70.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "always_DOWNLEFT": {
+  "mean": 70.0,
+  "std": 0.0,
+  "n": 20
+ },
+ "results/mspacman/dqn_s0": {
+  "mean": 1750.98,
+  "std": 460.83016350929114,
+  "n": 500,
+  "welch_t": 70.45189102774573,
+  "welch_p": 5.271927423433089e-279,
+  "mannwhitney_p_greater": 2.7572971747046774e-165,
+  "cohens_d": 4.460231285907606,
+  "prob_superiority": 0.999968
+ }
+}

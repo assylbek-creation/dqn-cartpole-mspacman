@@ -1,0 +1,19 @@
+[
+ {
+  "run": "dqn_s0",
+  "config": "DQN",
+  "seed": 0,
+  "device": "Quest GPU",
+  "episodes": 5000,
+  "steps": 3558394,
+  "hours": 1.2881666666666665,
+  "ma100_first": 283.7,
+  "ma100_last": 1953.6,
+  "ma100_best": 1960.7,
+  "q_probe_last": 19.69377899169922,
+  "eval_mean": 1750.98,
+  "eval_std": 460.83016350929114,
+  "eval_eps": 0.01,
+  "eval_n": 500
+ }
+]

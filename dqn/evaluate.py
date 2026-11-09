@@ -112,7 +112,16 @@ def main():
     p.add_argument("--tag", default=None)
     p.add_argument("--title", default=None)
     p.add_argument("--device", default="auto")
+    p.add_argument("--replot", action="store_true", help="only redraw the histogram from eval_<tag>.json")
     a = p.parse_args()
+    if a.replot:
+        tag = a.tag or os.path.splitext(os.path.basename(a.ckpt))[0]
+        run_dir = os.path.dirname(os.path.abspath(a.ckpt))
+        ev = json.load(open(os.path.join(run_dir, f"eval_{tag}.json")))
+        game = torch.load(a.ckpt, map_location="cpu", weights_only=False)["game"]
+        plot_hist(ev["scores"], os.path.join(run_dir, f"hist_{tag}.png"), a.title or tag,
+                  "episode length = reward" if game == "cartpole" else "episode score")
+        return
     device = ("cuda" if torch.cuda.is_available() else "cpu") if a.device == "auto" else a.device
     net, ck = load_net(a.ckpt, device)
     kw = {} if a.sticky is None else dict(repeat_action_probability=a.sticky)

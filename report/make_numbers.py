@@ -55,6 +55,9 @@ def main():
         m["PMmabest"] = f"{h['ma100_best']:.0f}"
         m["PMnseeds"] = str(len({(r['config'], r['seed']) for r in rows}))
         m["PMheadname"] = h["config"]
+        m["PMmaxlen"] = str(max(int(max(float(l.split(",")[2]) for l in open(os.path.join(ROOT, "results/mspacman", r["run"],
+                                                                                         "train.csv")).readlines()[1:]))
+                                for r in rows))
         p1 = load("results/mspacman/tests/p1_baselines.json")
         m["PMrandom"] = f"{p1['random']['mean']:.1f}\\pm{p1['random']['std']:.1f}"
     else:

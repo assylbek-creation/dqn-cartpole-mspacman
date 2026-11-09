@@ -500,7 +500,9 @@ separate them (V1e).
 \item \textbf{Value accuracy at scale.} Track the Q-vs-Monte-Carlo bias (P3) through training for DQN
 and Double DQN, and test whether the CartPole $\gamma=0.99$ result (bias above the theoretical bound
 not fixed by Double DQN) persists with larger networks, n-step returns or a lower learning rate. Locate
-when and where in state space it appears.
+when and where in state space it appears. Test the aliasing explanation of P10 (flat, too low Q
+during the intro and respawn pauses) by adding a phase feature (frames since the last reset or death)
+and checking that $Q$ then follows $\gamma^{68-t}V(s_{68})$.
 \item \textbf{Generalisation tests.} Evaluate on other mazes/levels of MsPacman, other game modes
 and difficulties (ALE \texttt{mode}/\texttt{difficulty}), with sticky actions on/off, and with
 random no-op starts, to separate a learned skill from a memorised trajectory.

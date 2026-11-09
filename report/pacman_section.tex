@@ -1,9 +1,160 @@
-Placeholder.
-\begin{figure}[H]\caption{x}\label{fig:pm-maxq}\end{figure}
-\begin{figure}[H]\caption{x}\label{fig:pm-rewards}\end{figure}
-\begin{figure}[H]\caption{x}\label{fig:pm-hist}\end{figure}
-\begin{figure}[H]\caption{x}\label{fig:pm-lifeloss}\end{figure}
-\begin{figure}[H]\caption{x}\label{fig:pm-saliency}\end{figure}
-\begin{table}[H]\caption{x}\label{tab:pm-runs}\end{table}
-\subsection{Edge cases}\label{sec:pm-edge}
+\input{pacman_setup.tex}
+
+\subsection{Results}\label{sec:pm-results}
+
+The headline run is the DQN run on the Quest GPU (seed 0, \PMepisodes{} episodes, \PMsteps{} steps,
+\PMhours{}\,h on one H100). Plots (i)--(iii) are shown for it; all runs are compared in
+\cref{tab:pm-runs} and \cref{fig:pm-all}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{mspacman/dqn_s0/plot_maxq.png}
+\caption{(i) MsPacman, DQN seed 0: max Q-value vs training episode (units: clipped rewards; the bound
+of a clipped return is $1/(1-\gamma)=100$). All three statistics rise throughout training, as the
+agent survives longer and eats more pellets per life. The probe-state value (black) levels off at
+${\approx}20$ in the last 700 episodes, when $\epsilon$ has reached its final value 0.01.}
+\label{fig:pm-maxq}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{mspacman/dqn_s0/plot_rewards.png}
+\caption{(ii) MsPacman, DQN seed 0: game score of every training episode, the 100-episode moving
+average, and the periodic greedy evaluations (5 games, $\epsilon=0.01$). The moving average rises from
+\PMmafirst{} (first 100 episodes) to \PMmalast{} (last 100). The first point of the average is a
+single game; the average uses fewer than 100 games until episode 100.}
+\label{fig:pm-rewards}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{mspacman/dqn_s0/hist_final.png}
+\caption{(iii) 500 evaluation games of the final DQN network ($\epsilon=0.01$, sticky actions on):
+\PMheadline{} (median \PMheadmedian{}, best game \PMheadmax{}). A uniformly random policy scores
+$\PMrandom$ (P1).}
+\label{fig:pm-hist}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{All MsPacman runs. MA100: 100-episode moving average of the training score (first 100,
+last 100, best). Evaluation: 500 games of \texttt{final.pt}, $\epsilon=0.01$, mean $\pm$ std.}
+\label{tab:pm-runs}
+\begin{tabular}{@{}llclrrrrrrc@{}}
+\toprule
+run & algorithm & seed & device & episodes & steps & hours & MA first & MA last & MA best & evaluation \\
+\midrule
+\inputtable{../results/mspacman/summary/table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{mspacman/summary/curves.png}
+\caption{All runs: 100-episode moving average of the training score (left) and probe-state max Q
+(right).}
+\label{fig:pm-all}
+\end{figure}
+
+\IfFileExists{pacman_comparison.tex}{\input{pacman_comparison.tex}}{}
+
 \subsection{Validation tests}\label{sec:pm-tests}
+
+\begin{table}[H]
+\centering\small
+\caption{MsPacman validation experiments. Code: \texttt{dqn/pacman\_tests.py}; outputs:
+\texttt{results/mspacman/tests/}. Network: final DQN seed 0 unless noted.}
+\label{tab:pm-tests}
+\begin{tabularx}{\linewidth}{@{}lL{4.1cm}Xc@{}}
+\toprule
+& what is changed / measured & prediction $\rightarrow$ result & \\
+\midrule
+P1 & trained net vs uniform random policy (500 games each) and constant actions & better than random $\rightarrow$ \PMheadmean{} vs 257.2; Welch $t=70.5$, $p<10^{-270}$; Cohen's $d=4.46$; $P(\text{trained}>\text{random})=0.99997$ & \pass \\
+P2 & first vs last 500 training games & improvement $\rightarrow$ 303 $\to$ 1884; Mann--Whitney $p<10^{-160}$; Spearman $\rho=0.80$ & \pass \\
+P3 & $Q(s,a)$ vs clipped, life-terminated Monte-Carlo return (20 games) & positive bias (max operator) $\rightarrow$ $+4.18$ ($+37\%$), correlation 0.73 & \pass \\
+P4 & Q around 40 life losses (\cref{fig:pm-lifeloss}) & Q drops before the terminal $\rightarrow$ 15.1 (80 steps before) $\to$ 6.0 (5 before); recovers to 13.7 when play resumes & \pass \\
+P5 & sticky actions off, greedy policy (10 games) & deterministic $\rightarrow$ all 10 games score 2160 (std 0); with sticky actions: std 508 & \pass \\
+P6 & evaluation $\epsilon=0/0.01/0.05/0.2$ (100 games) & score decreases with $\epsilon$ $\rightarrow$ 1613 / 1745 / 1785 / 1607: a little exploration \emph{helps} & \fail \\
+P7 & preprocessing on 3000 real frames & range, crop, collisions $\rightarrow$ $[-128,27]$; one collision (Ms Pac-Man $=$ black) & \pass \\
+P8 & greedy action distribution & non-degenerate $\rightarrow$ all 9 actions used, entropy 2.82 of 3.17 bits & \pass \\
+P9 & saliency near Ms Pac-Man (\cref{fig:pm-saliency}), 71 frames & concentrated around the agent ($>1$) $\rightarrow$ 3.2$\times$ the uniform share, $>1$ in 94\% of frames & \pass \\
+P10 & first 10 steps; value during the 68-step intro & frame stack correct; $Q$ consistent with discounting $\rightarrow$ stack \pass; $Q$ flat at 6.5--6.9 instead of rising 15.6 $\to$ 30.2 & \partl \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{P1, P2 -- is it learning?} The trained network beats the uniformly random policy (257.2
+$\pm$ 109.4) in essentially every pairwise comparison of games, and beats every constant-action
+policy (60--210 points). Inside training, the last 500 games average 1884 against 303 for the first
+500, with a rank correlation of 0.80 between episode index and score. The learning is therefore not
+an artefact of a few lucky games.
+
+\paragraph{P3 -- overestimation.} Q is trained to predict the discounted sum of \emph{clipped}
+rewards until the next life loss. Along 20 evaluation games we computed exactly that quantity and
+compared it with $Q(s_t,a_t)$. They are correlated (0.73), and the network overestimates by
+$+4.18$ on average (+37\%). This is the bias of the max operator in the target (T3), here amplified
+by $\gamma=0.99$.
+
+\paragraph{P4 -- non-standard plot: Q around life losses} (\cref{fig:pm-lifeloss}). Life losses
+were aligned at step 0 (the step on which \texttt{lives} decreases) and $\max_aQ$ was averaged
+over the 40 events. The dotted line, the number of pixels that change between frames, separates the
+phases. About 18 steps before the life counter drops, the screen almost freezes: Ms Pac-Man has
+been caught and the death animation plays. Q collapses at exactly this point (14 $\to$ 6). This is
+the predicted behaviour: from here the next transition into the life loss is a terminal with no
+further reward. Q also declines slowly (15.3 $\to$ 14.0) in the 60 steps before the catch. During
+the 30-step respawn pause it is constant, and it jumps back to ${\approx}14$ when play resumes. The
+residual value of ${\approx}6$ in the last steps before the terminal (true value ${\approx}0$) is part of
+the overestimation measured in P3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{mspacman/tests/p4_q_around_life_loss.png}
+\caption{P4 (non-standard plot). Event-triggered average of $\max_aQ$ around 40 life losses (band:
+interquartile range), with the number of changed pixels (dotted) marking the catch, the death
+animation and the respawn pause.}
+\label{fig:pm-lifeloss}
+\end{figure}
+
+\paragraph{P5, P6 -- stochasticity and evaluation $\epsilon$.} With sticky actions turned off
+and a greedy policy the emulator is deterministic, and 10 games starting from different reset seeds
+all score exactly 2160 (std 0). The spread of the histogram (iii) is therefore produced by the sticky
+actions (std 508 in 10 greedy games) and $\epsilon$, not by hidden randomness in our code. We
+predicted the score to fall monotonically with $\epsilon$, but $\epsilon=0.01$ and 0.05 score
+\emph{higher} than $\epsilon=0$ (1745 and 1785 vs 1613). A small amount of randomness gets the greedy
+agent out of oscillations (edge case ``getting stuck''); only at $\epsilon=0.2$ does the score drop
+again. This supports the standard $\epsilon=0.01$ used for (iii).
+
+\paragraph{P7, P8.} See the edge-case list (\cref{sec:pm-edge}) for the preprocessing; the
+figure \path{results/mspacman/tests/p7_preprocessing.png} shows a raw and a preprocessed frame. The
+greedy policy uses all 9 actions (diagonals DOWNRIGHT/DOWNLEFT most often, 25\% and 21\%; in the
+minimal action set of MsPacman a diagonal turns at the next junction), with entropy 2.82 bits
+(uniform: 3.17).
+
+\paragraph{P9 -- non-standard plot: saliency} (\cref{fig:pm-saliency}). The gradient of $\max_aQ$
+with respect to the input pixels shows which pixels the value depends on. To turn the picture into a
+test, Ms Pac-Man was located by her colour in the raw frame every 10 steps of a game (71 frames). The
+share of the saliency mass inside a disc of radius 8 pixels around her was then divided by the share of
+the image area that the disc covers (1 means no preference). The ratio is 3.2 on average and above 1 in
+94\% of the frames: the network's value depends mostly on the agent's surroundings, as a useful
+Pac-Man value function should.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{mspacman/tests/p9_saliency_dqn_s0.png}
+\caption{P9 (non-standard plot). Saliency $|\partial\max_aQ/\partial\,\text{input}|$ (hot colours)
+over the newest frame at four moments of one game.}
+\label{fig:pm-saliency}
+\end{figure}
+
+\paragraph{P10 -- the first steps of a game, and a failure of the value estimate.} At reset the
+frame stack holds 4 copies of the first frame, and each step shifts it by one (checked for 10
+steps). For any action the first reward arrives at step 68: the game opens with a 68-step intro
+during which Ms Pac-Man cannot move. Nothing is earned before step 68, so the exact value of step
+$t<68$ is $\gamma^{68-t}V(s_{68})$, which must \emph{rise} from 15.6 to 30.2 during the intro. The
+network instead outputs a flat 6.5--6.9 (action gap ${<}0.1$) and jumps to 31--32 when movement
+starts. This is the largest value error we found (a factor of 2--4 too low). Our explanation is state
+aliasing: the intro frames repeat periodically (the pixel-change count cycles 48, 20, 50, 16) and look
+almost like the respawn pause, so the network cannot know how many steps remain until play starts and
+fits one value for all such frames. The policy is unaffected because no action matters during the
+pause, but the error is real. A test with a time/phase feature is listed in \cref{sec:future}.

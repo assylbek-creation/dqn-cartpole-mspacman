@@ -3,17 +3,17 @@
 Grading: implementation 20 · plots & discussion 20 · performance 20 · edge cases & tests 30 · formatting 10.
 
 ## Requirements
-- [ ] DQN with a neural network, a replay buffer and a target network (Huber loss, lr / ε schedulers allowed)
-- [ ] CartPole-v1, γ = 0.95, solves the task (500 steps)
+- [x] DQN with a neural network, a replay buffer and a target network (Huber loss, lr / ε schedulers allowed)
+- [x] CartPole-v1, γ = 0.95, solves the task (500 steps)
 - [ ] ALE/MsPacman-v5, γ = 0.99, 9 actions, given `preprocess_observation`, shows learning over 4000–6000 episodes
 - [ ] For both games: (i) max Q vs training episode; (ii) episode reward + 100-episode moving average;
       (iii) 500-episode rollout of the trained net: histogram, mean, std
 - [ ] For each part: edge cases (what and how handled), validation tests with quantitative evidence,
       instructions for running every test
-- [ ] At least one non-standard plot (not "age of tuples in the replay buffer")
-- [ ] Discussion: what would you do with 3 more months
+- [x] At least one non-standard plot (not "age of tuples in the replay buffer")
+- [x] Discussion: what would you do with 3 more months
 - [ ] Report PDF: GitHub username, repo name, link to the **public** repo, how to run, labeled plots, all answers
-- [ ] Single GPU for MsPacman (Quest `gengpu`)
+- [x] Single GPU for MsPacman (Quest `gengpu`)
 - [ ] Repo made public before submission
 
 ## Steps

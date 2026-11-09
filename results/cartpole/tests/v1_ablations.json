@@ -1,0 +1,561 @@
+{
+ "random_policy_mean_length": 22.197,
+ "baseline (main config)": {
+  "predicted_Q": 19.999999999999982,
+  "mean": {
+   "train_ma100_final": 369.80333333333334,
+   "q_visited_final": 19.588907440387203,
+   "q_probe_final": 18.341955820719402,
+   "q_visited_peak": 21.1145141486984,
+   "greedy_final_mean": 428.1666666666667,
+   "greedy_best_mean": 500.0,
+   "frac_eval_500": 0.05717653993516062,
+   "p_truncated_transitions": 0.0006459602265907323,
+   "frac_episodes_q_above_bound": 0.3063888888888889,
+   "q_pred_from_lengths": -18.97619860065694
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/main/s0",
+    "gamma": 0.95,
+    "train_ma100_final": 408.01,
+    "q_visited_final": 19.854702388241364,
+    "q_probe_final": 18.471786499023438,
+    "q_visited_peak": 21.4082898719638,
+    "greedy_final_mean": 500.0,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.10256410256410256,
+    "first_ep_ma100_ge_400": 1060,
+    "p_truncated_transitions": 0.0009031884255551201,
+    "frac_episodes_q_above_bound": 0.4125,
+    "q_pred_from_lengths": -19.076762744596827
+   },
+   {
+    "run": "results/cartpole/main/s1",
+    "gamma": 0.95,
+    "train_ma100_final": 362.17,
+    "q_visited_final": 19.609765252905962,
+    "q_probe_final": 18.33763885498047,
+    "q_visited_peak": 21.32182012097589,
+    "greedy_final_mean": 492.16,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.034482758620689655,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.00045722277507329013,
+    "frac_episodes_q_above_bound": 0.23916666666666667,
+    "q_pred_from_lengths": -18.958799155288776
+   },
+   {
+    "run": "results/cartpole/main/s2",
+    "gamma": 0.95,
+    "train_ma100_final": 339.23,
+    "q_visited_final": 19.302254680014286,
+    "q_probe_final": 18.216442108154297,
+    "q_visited_peak": 20.613432453155518,
+    "greedy_final_mean": 292.34,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.034482758620689655,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0005774694791437863,
+    "frac_episodes_q_above_bound": 0.2675,
+    "q_pred_from_lengths": -18.893033902085207
+   }
+  ]
+ },
+ "no target network": {
+  "predicted_Q": null,
+  "mean": {
+   "train_ma100_final": 9.463333333333333,
+   "q_visited_final": 58187102.88411701,
+   "q_probe_final": 27084934.666666668,
+   "q_visited_peak": 69013900.0060606,
+   "greedy_final_mean": 9.37,
+   "greedy_best_mean": 9.37,
+   "frac_eval_500": 0.0,
+   "p_truncated_transitions": 0.0,
+   "frac_episodes_q_above_bound": 0.9622222222222222,
+   "q_pred_from_lengths": -4.583473957229059
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/no_target_s0",
+    "gamma": 0.95,
+    "train_ma100_final": 9.55,
+    "q_visited_final": 53891052.31557322,
+    "q_probe_final": 26034956.0,
+    "q_visited_peak": 62814642.2,
+    "greedy_final_mean": 9.31,
+    "greedy_best_mean": 9.31,
+    "frac_eval_500": 0.0,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0,
+    "frac_episodes_q_above_bound": 0.9675,
+    "q_pred_from_lengths": -4.618762557656702
+   },
+   {
+    "run": "results/cartpole/tests/no_target_s1",
+    "gamma": 0.95,
+    "train_ma100_final": 9.45,
+    "q_visited_final": 58682360.00309596,
+    "q_probe_final": 24057826.0,
+    "q_visited_peak": 72320959.81818181,
+    "greedy_final_mean": 9.4,
+    "greedy_best_mean": 9.4,
+    "frac_eval_500": 0.0,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0,
+    "frac_episodes_q_above_bound": 0.9608333333333333,
+    "q_pred_from_lengths": -4.573934894933311
+   },
+   {
+    "run": "results/cartpole/tests/no_target_s2",
+    "gamma": 0.95,
+    "train_ma100_final": 9.39,
+    "q_visited_final": 61987896.33368182,
+    "q_probe_final": 31162022.0,
+    "q_visited_peak": 71906098.0,
+    "greedy_final_mean": 9.4,
+    "greedy_best_mean": 9.4,
+    "frac_eval_500": 0.0,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0,
+    "frac_episodes_q_above_bound": 0.9583333333333334,
+    "q_pred_from_lengths": -4.557724419097163
+   }
+  ]
+ },
+ "replay = last 128 transitions": {
+  "predicted_Q": null,
+  "mean": {
+   "train_ma100_final": 427.5733333333333,
+   "q_visited_final": 19.752527396565824,
+   "q_probe_final": 18.552624384562176,
+   "q_visited_peak": 20.588484353383382,
+   "greedy_final_mean": 492.65333333333336,
+   "greedy_best_mean": 500.0,
+   "frac_eval_500": 0.22661852834266627,
+   "p_truncated_transitions": 0.0009009649535551596,
+   "frac_episodes_q_above_bound": 0.17333333333333334,
+   "q_pred_from_lengths": -19.112865820172132
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/small_replay_s0",
+    "gamma": 0.95,
+    "train_ma100_final": 411.51,
+    "q_visited_final": 19.73961424972003,
+    "q_probe_final": 17.216615676879883,
+    "q_visited_peak": 20.193733390808106,
+    "greedy_final_mean": 500.0,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.13675213675213677,
+    "first_ep_ma100_ge_400": 1108,
+    "p_truncated_transitions": 0.0006400316716703507,
+    "frac_episodes_q_above_bound": 0.11916666666666667,
+    "q_pred_from_lengths": -19.076578735234694
+   },
+   {
+    "run": "results/cartpole/tests/small_replay_s1",
+    "gamma": 0.95,
+    "train_ma100_final": 417.5,
+    "q_visited_final": 19.748961808081386,
+    "q_probe_final": 19.01197624206543,
+    "q_visited_peak": 20.636723747253416,
+    "greedy_final_mean": 477.96,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.19827586206896552,
+    "first_ep_ma100_ge_400": 1033,
+    "p_truncated_transitions": 0.0007906770084420515,
+    "frac_episodes_q_above_bound": 0.13916666666666666,
+    "q_pred_from_lengths": -19.09480873212391
+   },
+   {
+    "run": "results/cartpole/tests/small_replay_s2",
+    "gamma": 0.95,
+    "train_ma100_final": 453.71,
+    "q_visited_final": 19.76900613189606,
+    "q_probe_final": 19.42928123474121,
+    "q_visited_peak": 20.934995922088625,
+    "greedy_final_mean": 500.0,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.3448275862068966,
+    "first_ep_ma100_ge_400": 870,
+    "p_truncated_transitions": 0.0012721861805530764,
+    "frac_episodes_q_above_bound": 0.26166666666666666,
+    "q_pred_from_lengths": -19.167209993157797
+   }
+  ]
+ },
+ "truncation as terminal": {
+  "predicted_Q": 19.838382841684943,
+  "mean": {
+   "train_ma100_final": 281.79,
+   "q_visited_final": 19.794481712247418,
+   "q_probe_final": 18.313453674316406,
+   "q_visited_peak": 21.37593287883759,
+   "greedy_final_mean": 250.17666666666665,
+   "greedy_best_mean": 496.2166666666667,
+   "frac_eval_500": 0.037331761469692505,
+   "p_truncated_transitions": 0.0004287731663910671,
+   "frac_episodes_q_above_bound": 0.3641666666666667,
+   "q_pred_from_lengths": -18.653218805494934
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/trunc_terminal_s0",
+    "gamma": 0.95,
+    "train_ma100_final": 253.31,
+    "q_visited_final": 19.76512145602233,
+    "q_probe_final": 18.402484893798828,
+    "q_visited_peak": 21.4082898719638,
+    "greedy_final_mean": 203.98,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.008547008547008548,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0006201179718406671,
+    "frac_episodes_q_above_bound": 0.39416666666666667,
+    "q_pred_from_lengths": -18.522193998442027
+   },
+   {
+    "run": "results/cartpole/tests/trunc_terminal_s1",
+    "gamma": 0.95,
+    "train_ma100_final": 306.33,
+    "q_visited_final": 19.647761476401325,
+    "q_probe_final": 18.307880401611328,
+    "q_visited_peak": 21.32182012097589,
+    "greedy_final_mean": 360.4,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.02586206896551724,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.00020820974971616689,
+    "frac_episodes_q_above_bound": 0.18916666666666668,
+    "q_pred_from_lengths": -18.76321226642912
+   },
+   {
+    "run": "results/cartpole/tests/trunc_terminal_s2",
+    "gamma": 0.95,
+    "train_ma100_final": 285.73,
+    "q_visited_final": 19.9705622043186,
+    "q_probe_final": 18.229995727539062,
+    "q_visited_peak": 21.397688643573083,
+    "greedy_final_mean": 186.15,
+    "greedy_best_mean": 488.65,
+    "frac_eval_500": 0.07758620689655173,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0004579917776163675,
+    "frac_episodes_q_above_bound": 0.5091666666666667,
+    "q_pred_from_lengths": -18.67425015161365
+   }
+  ]
+ },
+ "\u03b3 = 0.9": {
+  "predicted_Q": 10.000000000000002,
+  "mean": {
+   "train_ma100_final": 229.21666666666667,
+   "q_visited_final": 9.61999169639157,
+   "q_probe_final": 9.144825299580893,
+   "q_visited_peak": 10.889630104023675,
+   "greedy_final_mean": 209.52666666666664,
+   "greedy_best_mean": 465.83666666666664,
+   "frac_eval_500": 0.017216818940956873,
+   "p_truncated_transitions": 0.00025966393869530826,
+   "frac_episodes_q_above_bound": 0.135,
+   "q_pred_from_lengths": -9.592091599406148
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/gamma0.9_s0",
+    "gamma": 0.9,
+    "train_ma100_final": 212.34,
+    "q_visited_final": 9.516447067846665,
+    "q_probe_final": 9.220333099365234,
+    "q_visited_peak": 10.78447674110183,
+    "greedy_final_mean": 118.21,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.008547008547008548,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.00030034181759240277,
+    "frac_episodes_q_above_bound": 0.12,
+    "q_pred_from_lengths": -9.577981004905174
+   },
+   {
+    "run": "results/cartpole/tests/gamma0.9_s1",
+    "gamma": 0.9,
+    "train_ma100_final": 295.45,
+    "q_visited_final": 9.803704665756964,
+    "q_probe_final": 9.089898109436035,
+    "q_visited_peak": 11.24063739070186,
+    "greedy_final_mean": 402.33,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.04310344827586207,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.00035833058210601754,
+    "frac_episodes_q_above_bound": 0.23333333333333334,
+    "q_pred_from_lengths": -9.69712739407642
+   },
+   {
+    "run": "results/cartpole/tests/gamma0.9_s2",
+    "gamma": 0.9,
+    "train_ma100_final": 179.86,
+    "q_visited_final": 9.53982335557108,
+    "q_probe_final": 9.124244689941406,
+    "q_visited_peak": 10.643776180267334,
+    "greedy_final_mean": 108.04,
+    "greedy_best_mean": 397.51,
+    "frac_eval_500": 0.0,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.00012031941638750451,
+    "frac_episodes_q_above_bound": 0.051666666666666666,
+    "q_pred_from_lengths": -9.50116639923685
+   }
+  ]
+ },
+ "\u03b3 = 0.99": {
+  "predicted_Q": 99.99999999999991,
+  "mean": {
+   "train_ma100_final": 96.03000000000002,
+   "q_visited_final": 182.18172289833538,
+   "q_probe_final": 164.75537618001303,
+   "q_visited_peak": 224.2190022152685,
+   "greedy_final_mean": 109.74000000000001,
+   "greedy_best_mean": 500.0,
+   "frac_eval_500": 0.08895765792317517,
+   "p_truncated_transitions": 0.0005714400816166561,
+   "frac_episodes_q_above_bound": 0.6411111111111111,
+   "q_pred_from_lengths": -41.82159104981504
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/gamma0.99_s0",
+    "gamma": 0.99,
+    "train_ma100_final": 118.18,
+    "q_visited_final": 129.15361209857417,
+    "q_probe_final": 117.43577575683594,
+    "q_visited_peak": 185.33022172715928,
+    "greedy_final_mean": 197.5,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.042735042735042736,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.00019377284537807723,
+    "frac_episodes_q_above_bound": 0.6233333333333333,
+    "q_pred_from_lengths": -47.381298675000544
+   },
+   {
+    "run": "results/cartpole/tests/gamma0.99_s1",
+    "gamma": 0.99,
+    "train_ma100_final": 92.37,
+    "q_visited_final": 241.23682302028814,
+    "q_probe_final": 225.27825927734375,
+    "q_visited_peak": 289.82773833579205,
+    "greedy_final_mean": 99.11,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.16379310344827586,
+    "first_ep_ma100_ge_400": 420,
+    "p_truncated_transitions": 0.0009365788723019872,
+    "frac_episodes_q_above_bound": 0.6691666666666667,
+    "q_pred_from_lengths": -35.73978639129204
+   },
+   {
+    "run": "results/cartpole/tests/gamma0.99_s2",
+    "gamma": 0.99,
+    "train_ma100_final": 77.54,
+    "q_visited_final": 176.1547335761438,
+    "q_probe_final": 151.55209350585938,
+    "q_visited_peak": 197.4990465828542,
+    "greedy_final_mean": 32.61,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.0603448275862069,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0005839685271699041,
+    "frac_episodes_q_above_bound": 0.6308333333333334,
+    "q_pred_from_lengths": -42.34368808315254
+   }
+  ]
+ },
+ "\u03b3 = 0.99, Double DQN": {
+  "predicted_Q": 99.99999999999991,
+  "mean": {
+   "train_ma100_final": 69.72666666666667,
+   "q_visited_final": 171.2462661706821,
+   "q_probe_final": 153.01994832356772,
+   "q_visited_peak": 210.9020208075261,
+   "greedy_final_mean": 69.34666666666666,
+   "greedy_best_mean": 498.48333333333335,
+   "frac_eval_500": 0.10317811179880144,
+   "p_truncated_transitions": 0.0007725523455553725,
+   "frac_episodes_q_above_bound": 0.5719444444444445,
+   "q_pred_from_lengths": -36.08221825324613
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/gamma0.99_double_s0",
+    "gamma": 0.99,
+    "train_ma100_final": 67.46,
+    "q_visited_final": 145.3212789597652,
+    "q_probe_final": 130.92666625976562,
+    "q_visited_peak": 170.93913192107897,
+    "greedy_final_mean": 43.66,
+    "greedy_best_mean": 495.45,
+    "frac_eval_500": 0.09401709401709402,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0006958167497007988,
+    "frac_episodes_q_above_bound": 0.6133333333333333,
+    "q_pred_from_lengths": -40.78975040483727
+   },
+   {
+    "run": "results/cartpole/tests/gamma0.99_double_s1",
+    "gamma": 0.99,
+    "train_ma100_final": 115.72,
+    "q_visited_final": 124.70676634509474,
+    "q_probe_final": 111.08149719238281,
+    "q_visited_peak": 144.23833743286133,
+    "greedy_final_mean": 148.12,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.14655172413793102,
+    "first_ep_ma100_ge_400": 521,
+    "p_truncated_transitions": 0.0010243044111010258,
+    "frac_episodes_q_above_bound": 0.6075,
+    "q_pred_from_lengths": -42.968924924778
+   },
+   {
+    "run": "results/cartpole/tests/gamma0.99_double_s2",
+    "gamma": 0.99,
+    "train_ma100_final": 26.0,
+    "q_visited_final": 243.71075320718631,
+    "q_probe_final": 217.0516815185547,
+    "q_visited_peak": 317.52859306863803,
+    "greedy_final_mean": 16.26,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.06896551724137931,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0005975358758642929,
+    "frac_episodes_q_above_bound": 0.495,
+    "q_pred_from_lengths": -24.487979430123126
+   }
+  ]
+ },
+ "reward \u00d7 2": {
+  "predicted_Q": 39.999999999999964,
+  "mean": {
+   "train_ma100_final": 294.2966666666667,
+   "q_visited_final": 39.85918733285637,
+   "q_probe_final": 36.5767707824707,
+   "q_visited_peak": 41.42810616621336,
+   "greedy_final_mean": 254.96333333333334,
+   "greedy_best_mean": 498.07,
+   "frac_eval_500": 0.1833431574810885,
+   "p_truncated_transitions": 0.0007157800784738172,
+   "frac_episodes_q_above_bound": 0.8927777777777778,
+   "q_pred_from_lengths": -18.693729881839413
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/reward_x2_s0",
+    "gamma": 0.95,
+    "train_ma100_final": 247.36,
+    "q_visited_final": 39.58047254497266,
+    "q_probe_final": 36.960514068603516,
+    "q_visited_peak": 40.951027885437014,
+    "greedy_final_mean": 158.12,
+    "greedy_best_mean": 494.21,
+    "frac_eval_500": 0.19658119658119658,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0006471139944544788,
+    "frac_episodes_q_above_bound": 0.9075,
+    "q_pred_from_lengths": -18.550759924603227
+   },
+   {
+    "run": "results/cartpole/tests/reward_x2_s1",
+    "gamma": 0.95,
+    "train_ma100_final": 393.15,
+    "q_visited_final": 40.03564824228011,
+    "q_probe_final": 36.44921875,
+    "q_visited_peak": 41.11651067414352,
+    "greedy_final_mean": 500.0,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.29310344827586204,
+    "first_ep_ma100_ge_400": 1031,
+    "p_truncated_transitions": 0.0011418783899514702,
+    "frac_episodes_q_above_bound": 0.885,
+    "q_pred_from_lengths": -19.044593186700205
+   },
+   {
+    "run": "results/cartpole/tests/reward_x2_s2",
+    "gamma": 0.95,
+    "train_ma100_final": 242.38,
+    "q_visited_final": 39.96144121131635,
+    "q_probe_final": 36.320579528808594,
+    "q_visited_peak": 42.216779939059556,
+    "greedy_final_mean": 106.77,
+    "greedy_best_mean": 500.0,
+    "frac_eval_500": 0.0603448275862069,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.00035834785101550266,
+    "frac_episodes_q_above_bound": 0.8858333333333334,
+    "q_pred_from_lengths": -18.48583653421481
+   }
+  ]
+ },
+ "reward \u22121 per step": {
+  "predicted_Q": -4.325555598714023,
+  "mean": {
+   "train_ma100_final": 8.796666666666667,
+   "q_visited_final": -4.297139600366103,
+   "q_probe_final": -5.32466999689738,
+   "q_visited_peak": 0.10021138962151277,
+   "greedy_final_mean": 8.76,
+   "greedy_best_mean": 147.17666666666668,
+   "frac_eval_500": 0.0,
+   "p_truncated_transitions": 0.0,
+   "frac_episodes_q_above_bound": 0.0,
+   "q_pred_from_lengths": -4.325555598714023
+  },
+  "runs": [
+   {
+    "run": "results/cartpole/tests/reward_minus1_s0",
+    "gamma": 0.95,
+    "train_ma100_final": 8.73,
+    "q_visited_final": -4.2889378172275086,
+    "q_probe_final": -5.408823013305664,
+    "q_visited_peak": 0.029924153660734493,
+    "greedy_final_mean": 8.76,
+    "greedy_best_mean": 408.43,
+    "frac_eval_500": 0.0,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0,
+    "frac_episodes_q_above_bound": 0.0,
+    "q_pred_from_lengths": -4.298205324656751
+   },
+   {
+    "run": "results/cartpole/tests/reward_minus1_s1",
+    "gamma": 0.95,
+    "train_ma100_final": 8.84,
+    "q_visited_final": -4.301826761903786,
+    "q_probe_final": -5.3239312171936035,
+    "q_visited_peak": 0.11259788041934371,
+    "greedy_final_mean": 8.76,
+    "greedy_best_mean": 19.61,
+    "frac_eval_500": 0.0,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0,
+    "frac_episodes_q_above_bound": 0.0,
+    "q_pred_from_lengths": -4.344440126596103
+   },
+   {
+    "run": "results/cartpole/tests/reward_minus1_s2",
+    "gamma": 0.95,
+    "train_ma100_final": 8.82,
+    "q_visited_final": -4.300654221967013,
+    "q_probe_final": -5.241255760192871,
+    "q_visited_peak": 0.15811213478446007,
+    "greedy_final_mean": 8.76,
+    "greedy_best_mean": 13.49,
+    "frac_eval_500": 0.0,
+    "first_ep_ma100_ge_400": null,
+    "p_truncated_transitions": 0.0,
+    "frac_episodes_q_above_bound": 0.0,
+    "q_pred_from_lengths": -4.334021344889216
+   }
+  ]
+ }
+}

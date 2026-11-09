@@ -52,11 +52,14 @@ def plot_maxq(d, path, title, gamma=None, q_ref=None):
     plt.close(fig)
 
 
-def plot_rewards(d, path, title, solved=None):
+def plot_rewards(d, path, title, solved=None, ev=None):
     ep = d["episode"]
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    ax.plot(ep, d["score"], color="#4C72B0", lw=0.6, alpha=0.45, label="episode reward")
+    ax.plot(ep, d["score"], color="#4C72B0", lw=0.6, alpha=0.45, label="episode reward (ε-greedy training episode)")
     ax.plot(ep, moving_average(d["score"]), color="#C44E52", lw=2, label="moving average (last 100 episodes)")
+    if ev is not None and len(ev.get("episode", [])):
+        ax.plot(ev["episode"], ev["mean"], "o", ms=2.5, color="#55A868", alpha=0.8,
+                label="periodic greedy evaluation (mean)")
     if solved is not None:
         ax.axhline(solved, color="gray", ls=":", lw=1, label=f"maximum ({solved})")
     ax.set_xlabel("training episode")
@@ -82,8 +85,10 @@ def main():
     else:
         q_ref, solved = None, None
     plot_maxq(d, os.path.join(a.run, "plot_maxq.png"), f"{a.title}: max Q-value vs training episode", q_ref=q_ref)
+    ev_path = os.path.join(a.run, "eval.csv")
+    ev = read_csv(ev_path) if os.path.exists(ev_path) and len(open(ev_path).readlines()) > 1 else None
     plot_rewards(d, os.path.join(a.run, "plot_rewards.png"), f"{a.title}: episode reward vs training episode",
-                 solved)
+                 solved, ev)
     print("plots written to", a.run)
 
 

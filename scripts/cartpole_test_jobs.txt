@@ -1,0 +1,24 @@
+results/cartpole/tests/no_target_s0 --seed 0 --no-target
+results/cartpole/tests/small_replay_s0 --seed 0 --buffer 128
+results/cartpole/tests/trunc_terminal_s0 --seed 0 --truncation-as-terminal
+results/cartpole/tests/gamma0.9_s0 --seed 0 --gamma 0.9
+results/cartpole/tests/gamma0.99_s0 --seed 0 --gamma 0.99
+results/cartpole/tests/reward_x2_s0 --seed 0 --reward-scale 2
+results/cartpole/tests/reward_minus1_s0 --seed 0 --reward-shift -2
+results/cartpole/tests/no_target_s1 --seed 1 --no-target
+results/cartpole/tests/small_replay_s1 --seed 1 --buffer 128
+results/cartpole/tests/trunc_terminal_s1 --seed 1 --truncation-as-terminal
+results/cartpole/tests/gamma0.9_s1 --seed 1 --gamma 0.9
+results/cartpole/tests/gamma0.99_s1 --seed 1 --gamma 0.99
+results/cartpole/tests/reward_x2_s1 --seed 1 --reward-scale 2
+results/cartpole/tests/reward_minus1_s1 --seed 1 --reward-shift -2
+results/cartpole/tests/no_target_s2 --seed 2 --no-target
+results/cartpole/tests/small_replay_s2 --seed 2 --buffer 128
+results/cartpole/tests/trunc_terminal_s2 --seed 2 --truncation-as-terminal
+results/cartpole/tests/gamma0.9_s2 --seed 2 --gamma 0.9
+results/cartpole/tests/gamma0.99_s2 --seed 2 --gamma 0.99
+results/cartpole/tests/reward_x2_s2 --seed 2 --reward-scale 2
+results/cartpole/tests/reward_minus1_s2 --seed 2 --reward-shift -2
+results/cartpole/tests/gamma0.99_double_s0 --seed 0 --gamma 0.99 --double
+results/cartpole/tests/gamma0.99_double_s1 --seed 1 --gamma 0.99 --double
+results/cartpole/tests/gamma0.99_double_s2 --seed 2 --gamma 0.99 --double

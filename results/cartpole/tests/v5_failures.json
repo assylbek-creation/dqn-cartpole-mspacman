@@ -1,0 +1,77 @@
+{
+ "s0/best": {
+  "cart_position": 11,
+  "pole_angle": 0,
+  "survived_500": 989
+ },
+ "s0/final": {
+  "cart_position": 11,
+  "pole_angle": 0,
+  "survived_500": 989
+ },
+ "s0/selected": {
+  "cart_position": 0,
+  "pole_angle": 0,
+  "survived_500": 1000
+ },
+ "s1/best": {
+  "cart_position": 5,
+  "pole_angle": 0,
+  "survived_500": 995
+ },
+ "s1/final": {
+  "cart_position": 9,
+  "pole_angle": 0,
+  "survived_500": 991
+ },
+ "s1/selected": {
+  "cart_position": 0,
+  "pole_angle": 0,
+  "survived_500": 1000
+ },
+ "s2/best": {
+  "cart_position": 1,
+  "pole_angle": 0,
+  "survived_500": 999
+ },
+ "s2/final": {
+  "cart_position": 998,
+  "pole_angle": 0,
+  "survived_500": 2
+ },
+ "s2/selected": {
+  "cart_position": 1,
+  "pole_angle": 0,
+  "survived_500": 999
+ },
+ "s3/best": {
+  "cart_position": 24,
+  "pole_angle": 0,
+  "survived_500": 976
+ },
+ "s3/final": {
+  "cart_position": 24,
+  "pole_angle": 0,
+  "survived_500": 976
+ },
+ "s3/selected": {
+  "cart_position": 4,
+  "pole_angle": 0,
+  "survived_500": 996
+ },
+ "s4/best": {
+  "cart_position": 32,
+  "pole_angle": 6,
+  "survived_500": 962
+ },
+ "s4/final": {
+  "cart_position": 750,
+  "pole_angle": 0,
+  "survived_500": 250
+ },
+ "s4/selected": {
+  "cart_position": 1,
+  "pole_angle": 0,
+  "survived_500": 999
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "25": {
+  "agreement_all_grid": 0.937504268834096,
+  "agreement_critical_states": 0.9930499142521888,
+  "critical_fraction_of_grid": 0.7567106071989618,
+  "median_abs_gap_visited_states": 0.21709707379341125,
+  "frac_visited_abs_gap_lt_0_1": 0.2036,
+  "agreement_probe_states": 0.774,
+  "agreement_probe_critical": 0.9307958477508651,
+  "probe_critical_count": 578
+ },
+ "100": {
+  "agreement_all_grid": 0.8909910525237347,
+  "agreement_critical_states": 0.9504246040853799,
+  "critical_fraction_of_grid": 0.5951779250051226,
+  "median_abs_gap_visited_states": 1.9130605459213257,
+  "frac_visited_abs_gap_lt_0_1": 0.0248,
+  "agreement_probe_states": 0.803,
+  "agreement_probe_critical": 0.9823232323232324,
+  "probe_critical_count": 396
+ },
+ "200": {
+  "agreement_all_grid": 0.5699747285021515,
+  "agreement_critical_states": 0.801344537815126,
+  "critical_fraction_of_grid": 0.20319650297110853,
+  "median_abs_gap_visited_states": 0.4990806579589844,
+  "frac_visited_abs_gap_lt_0_1": 0.06,
+  "agreement_probe_states": 0.618,
+  "agreement_probe_critical": 0.9745762711864406,
+  "probe_critical_count": 118
+ },
+ "400": {
+  "agreement_all_grid": 0.43507957106755,
+  "agreement_critical_states": 0.6180245535714286,
+  "critical_fraction_of_grid": 0.24479202240284134,
+  "median_abs_gap_visited_states": 0.11161136627197266,
+  "frac_visited_abs_gap_lt_0_1": 0.284,
+  "agreement_probe_states": 0.503,
+  "agreement_probe_critical": 1.0,
+  "probe_critical_count": 104
+ },
+ "800": {
+  "agreement_all_grid": 0.6023495662864559,
+  "agreement_critical_states": 0.685069008782936,
+  "critical_fraction_of_grid": 0.21774468957038454,
+  "median_abs_gap_visited_states": 0.03930091857910156,
+  "frac_visited_abs_gap_lt_0_1": 0.9428,
+  "agreement_probe_states": 0.664,
+  "agreement_probe_critical": 1.0,
+  "probe_critical_count": 97
+ },
+ "1175": {
+  "agreement_all_grid": 0.5925141725291988,
+  "agreement_critical_states": 0.7005703422053232,
+  "critical_fraction_of_grid": 0.2155590465132163,
+  "median_abs_gap_visited_states": 0.0059604644775390625,
+  "frac_visited_abs_gap_lt_0_1": 0.9528,
+  "agreement_probe_states": 0.669,
+  "agreement_probe_critical": 1.0,
+  "probe_critical_count": 101
+ }
+}

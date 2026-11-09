@@ -1,0 +1,31 @@
+{
+ "identical_training_runs": {
+  "score": true,
+  "q_mean": true,
+  "q_probe": true,
+  "loss": true
+ },
+ "fixed_start_greedy_episodes(length, sum_x)": [
+  [
+   500,
+   930.11845
+  ],
+  [
+   500,
+   930.11845
+  ],
+  [
+   500,
+   930.11845
+  ],
+  [
+   500,
+   930.11845
+  ],
+  [
+   500,
+   930.11845
+  ]
+ ],
+ "fixed_start_all_identical": true
+}

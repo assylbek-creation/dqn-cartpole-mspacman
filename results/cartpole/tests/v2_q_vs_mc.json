@@ -1,0 +1,10 @@
+{
+ "episodes": 20,
+ "length": 500,
+ "mean_abs_Q_minus_MC_t_lt_400": 0.11049995049785064,
+ "mean_Q_minus_MC_t_lt_400": 0.09270248613178604,
+ "mean_abs_Q_minus_bootstrapped_all_t": 0.09836888797232264,
+ "Q_at_t499": 20.08962631225586,
+ "MC_at_t499": 1.0,
+ "mean_Q": 20.08740234375
+}

@@ -48,6 +48,8 @@ comes from the environment and the 1\% exploration, not from a bug.
 \item \textbf{Getting stuck.} A purely greedy agent can oscillate between two actions. Evaluation
 uses $\epsilon=0.01$ (standard); P6 measures the effect of $\epsilon$.
 \item \textbf{Memory and time limits.} Frame-level storage cuts the buffer from 28\,GB (stacked
-\texttt{int8} states and next states, 500\,000 transitions) to 3.5\,GB. \texttt{--max-hours} stops a run cleanly before the Slurm wall time,
-saving \texttt{final.pt} and the logs.
+\texttt{int8} states and next states, 500\,000 transitions) to 3.5\,GB. \texttt{--max-hours}, and a SIGTERM handler (Slurm's
+warning before the wall-time kill), end a run cleanly after the current episode, saving
+\texttt{final.pt} and the logs. The handler was added after the third MsPacman run had started
+(\cref{tab:pm-runs}).
 \end{enumerate}

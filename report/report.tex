@@ -52,15 +52,15 @@
 % ================================================================ title
 \begin{titlepage}
 \centering
-\vspace*{1.2cm}
+\vspace*{0.1cm}
 {\LARGE\bfseries Assignment 2\par}
 \vspace{0.3cm}
 {\Large Deep Q-Network on CartPole-v1 and MsPacman-v5\par}
 \vspace{0.5cm}
-{\large MLDS 490 -- Advanced Algorithms for AI\par}
+{\large MLDS 490 -- Advanced Algorithms for AI \quad\textperiodcentered\quad November 2026\par}
 \vspace{0.8cm}
 {\large Asylbek Oteubayev\par}
-\vspace{1.0cm}
+\vspace{0.6cm}
 
 \fcolorbox{blue!50!black}{blue!4}{\parbox{0.92\linewidth}{\centering\vspace{6pt}
 {\large\bfseries Source code}\\[6pt]
@@ -70,7 +70,7 @@ Repository:      & \texttt{advanced\_alg\_hw2}\\
 Link:            & \repo
 \end{tabular}\vspace{6pt}}}
 
-\vspace{1.0cm}
+\vspace{0.6cm}
 \begin{minipage}{0.92\linewidth}
 \small
 \textbf{Summary.}
@@ -82,17 +82,18 @@ the network selected on validation episodes keeps the pole up for all 500 steps 
 \textbf{MsPacman-v5} ($\gamma=0.99$, \PMepisodes{} episodes, \PMsteps{} environment steps on one GPU): the
 reported network scores \PMheadline{} over 500 evaluation episodes, against $\PMrandom$ for a
 uniformly random policy; the 100-episode moving average of the training score rises from
-\PMmafirst{} to \PMmalast{}.
+\PMmafirst{} to \PMmalast{}. Double DQN scores the same (1807.6 vs 1784.0 over 1000 games each,
+$p=0.31$) but cuts the overestimation of the Monte-Carlo return from +37--51\% to +9--18\%.
 The validation experiments check DQN against closed-form predictions: $Q^*$ of toy MDPs (exact
 to $10^{-4}$), $Q\to1/(1-\gamma)$ for three discount factors and two reward scales, the time-limit
 bootstrap, the Huber-loss fixed point, Monte-Carlo returns, and the behaviour around life losses.
 \end{minipage}
 
-\vspace{0.8cm}
+\vspace{0.5cm}
 \begin{minipage}{0.92\linewidth}
 \small
 \textbf{Where to find what} (assignment item $\rightarrow$ location)\\[3pt]
-\begin{tabularx}{\linewidth}{@{}lX@{}}
+\begin{tabularx}{\linewidth}{@{}L{8.6cm}X@{}}
 \toprule
 GitHub username, repository, link & this page \\
 How to run the code (every experiment and test) & \cref{sec:run} \\
@@ -102,14 +103,12 @@ CartPole: (i) max-Q plot, (ii) reward plot, (iii) 500-episode histogram & \cref{
 CartPole: all seeds, edge cases, validation tests V1--V6 & \cref{tab:cp-seeds}, \cref{sec:cp-edge}, \cref{sec:cp-tests} \\
 MsPacman: (i) max-Q plot, (ii) reward plot, (iii) 500-episode histogram & \cref{fig:pm-maxq,fig:pm-rewards,fig:pm-hist} \\
 MsPacman: runs, edge cases, validation tests P1--P10 & \cref{tab:pm-runs}, \cref{sec:pm-edge}, \cref{sec:pm-tests} \\
-Non-standard plots & \cref{fig:cp-policy} (policy/action-gap maps), \cref{fig:pm-lifeloss} (Q around
-life losses), \cref{fig:pm-saliency} (saliency), \cref{fig:cp-mc} (Q vs MC return over time) \\
+Non-standard plots: policy/action-gap maps, Q around life losses, saliency, Q vs MC return over time &
+\cref{fig:cp-policy,fig:pm-lifeloss,fig:pm-saliency,fig:cp-mc} \\
 Additional 3 months & \cref{sec:future} \\
 \bottomrule
 \end{tabularx}
 \end{minipage}
-\vfill
-{\small November 2026\par}
 \end{titlepage}
 \setcounter{page}{2}
 
@@ -490,7 +489,7 @@ pole angle and angular velocity.}
 % ================================================================ future
 \section{Additional 3 months: further validation and experiments}\label{sec:future}
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Statistical power.} 10+ seeds per configuration for MsPacman (we have \PMnseeds{}),
+\item \textbf{Statistical power.} 10+ seeds per configuration for MsPacman (we have two per algorithm),
 with bootstrap confidence intervals on learning curves and final scores, and a pre-registered
 comparison protocol (Agarwal et al., 2021: interquartile mean, performance profiles).
 \item \textbf{Ablations on MsPacman.} Each DQN component removed one at a time (target network,

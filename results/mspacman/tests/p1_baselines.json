@@ -58,5 +58,35 @@
   "mannwhitney_p_greater": 2.7572971747046774e-165,
   "cohens_d": 4.460231285907606,
   "prob_superiority": 0.999968
+ },
+ "results/mspacman/ddqn_s0": {
+  "mean": 1835.52,
+  "std": 527.3518081888029,
+  "n": 500,
+  "welch_t": 65.46314296741488,
+  "welch_p": 1.6833753606623963e-259,
+  "mannwhitney_p_greater": 3.155040283629153e-165,
+  "cohens_d": 4.144399164844517,
+  "prob_superiority": 0.999882
+ },
+ "results/mspacman/dqn_s1_mac": {
+  "mean": 1817.12,
+  "std": 526.4470586868161,
+  "n": 500,
+  "welch_t": 64.80657057677709,
+  "welch_p": 1.9461953907254812e-257,
+  "mannwhitney_p_greater": 3.043938159450533e-165,
+  "cohens_d": 4.102832293104587,
+  "prob_superiority": 0.999904
+ },
+ "results/mspacman/ddqn_s1_mac": {
+  "mean": 1779.66,
+  "std": 539.0781802299181,
+  "n": 500,
+  "welch_t": 61.82757240186072,
+  "welch_p": 3.7268258356365505e-247,
+  "mannwhitney_p_greater": 5.221344980653439e-165,
+  "cohens_d": 3.9142352140681864,
+  "prob_superiority": 0.999546
  }
 }

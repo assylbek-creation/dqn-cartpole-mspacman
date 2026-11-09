@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import os
+import signal
 import sys
 import time
 
@@ -150,6 +151,9 @@ def train(args):
     w_eval = csv.writer(f_eval)
     w_eval.writerow(["episode", "step", "mean", "std", "min", "max", "mean_length"])
 
+    # Slurm sends SIGTERM before killing a job at its wall-time limit: finish the episode and save
+    stop = {"flag": False}
+    signal.signal(signal.SIGTERM, lambda *_: stop.update(flag=True))
     probe = None
     best = -np.inf
     step = 0
@@ -227,7 +231,7 @@ def train(args):
             if not args.quiet:
                 print(f"ep {ep} step {step} score {score:.0f} q_mean {row[5]:.2f} q_probe {q_probe:.2f} "
                       f"eps {row[9]:.3f} loss {row[11]:.4f} {time.time() - t0:.0f}s", flush=True)
-        if (args.max_steps and step >= args.max_steps) or \
+        if (args.max_steps and step >= args.max_steps) or stop["flag"] or \
                 (args.max_hours and time.time() - t0 > args.max_hours * 3600):
             print(f"stopping at episode {ep} (budget reached)", flush=True)
             break

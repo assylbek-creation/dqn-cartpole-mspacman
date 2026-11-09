@@ -8,5 +8,35 @@
   "spearman_rho": 0.7963423060158292,
   "spearman_p": 0.0,
   "best_ma100": 1960.6999999999998
+ },
+ "results/mspacman/ddqn_s0": {
+  "episodes": 5000,
+  "first_k": 500,
+  "first_mean": 304.44,
+  "last_mean": 1724.3,
+  "mannwhitney_p": 7.303384631131362e-164,
+  "spearman_rho": 0.7732970616858456,
+  "spearman_p": 0.0,
+  "best_ma100": 1782.3000000000002
+ },
+ "results/mspacman/dqn_s1_mac": {
+  "episodes": 5000,
+  "first_k": 500,
+  "first_mean": 307.06,
+  "last_mean": 1845.74,
+  "mannwhitney_p": 3.000578494143844e-164,
+  "spearman_rho": 0.7899344100739553,
+  "spearman_p": 0.0,
+  "best_ma100": 1968.4
+ },
+ "results/mspacman/ddqn_s1_mac": {
+  "episodes": 5000,
+  "first_k": 500,
+  "first_mean": 291.0,
+  "last_mean": 1711.2,
+  "mannwhitney_p": 3.420823361302147e-163,
+  "spearman_rho": 0.779326239919968,
+  "spearman_p": 0.0,
+  "best_ma100": 1870.8
  }
 }

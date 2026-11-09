@@ -227,6 +227,10 @@ def p3_p4_p8(runs, ckpt, out, n=20, device="cpu"):
     fig.tight_layout()
     fig.savefig(f"{out}/p4_q_around_life_loss.png", dpi=150)
     plt.close(fig)
+    with open(f"{out}/p3_table.tex", "w") as f:
+        for run, r in res.items():
+            f.write(f"\\texttt{{{os.path.basename(run).replace('_', chr(92) + '_')}}} & {r['mean_Q_sa']:.2f} & "
+                    f"{r['mean_MC']:.2f} & ${r['mean_bias']:+.2f}$ & ${100 * r['rel_bias']:+.0f}\\%$ & {r['corr']:.2f} \\\\\n")
     print("P3/P4/P8", json.dumps(res, indent=1))
     json.dump(res, open(f"{out}/p3_p4_p8.json", "w"), indent=1)
 

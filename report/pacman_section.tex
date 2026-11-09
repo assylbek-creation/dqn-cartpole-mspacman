@@ -72,8 +72,8 @@ run & algorithm & seed & device & episodes & steps & hours & MA first & MA last 
 \midrule
 P1 & trained net vs uniform random policy (500 games each) and constant actions & better than random $\rightarrow$ \PMheadmean{} vs 257.2; Welch $t=70.5$, $p<10^{-270}$; Cohen's $d=4.46$; $P(\text{trained}>\text{random})=0.99997$ & \pass \\
 P2 & first vs last 500 training games & improvement $\rightarrow$ 303 $\to$ 1884; Mann--Whitney $p<10^{-160}$; Spearman $\rho=0.80$ & \pass \\
-P3 & $Q(s,a)$ vs clipped, life-terminated Monte-Carlo return (20 games) & positive bias (max operator) $\rightarrow$ $+4.18$ ($+37\%$), correlation 0.73 & \pass \\
-P4 & Q around 40 life losses (\cref{fig:pm-lifeloss}) & Q drops before the terminal $\rightarrow$ 15.1 (80 steps before) $\to$ 6.0 (5 before); recovers to 13.7 when play resumes & \pass \\
+P3 & $Q(s,a)$ vs clipped, life-terminated Monte-Carlo return (20 games per run) & positive bias, smaller for Double DQN $\rightarrow$ DQN $+37\%$ / $+51\%$, Double DQN $+9\%$ / $+18\%$ (\cref{tab:pm-bias}) & \pass \\
+P4 & Q around 40 life losses per run (\cref{fig:pm-lifeloss}) & Q drops before the terminal $\rightarrow$ all 4 runs; DQN seed 0: 15.1 (80 steps before) $\to$ 6.0 (5 before), 13.7 after the respawn & \pass \\
 P5 & sticky actions off, greedy policy (10 games) & deterministic $\rightarrow$ all 10 games score 2160 (std 0); with sticky actions: std 508 & \pass \\
 P6 & evaluation $\epsilon=0/0.01/0.05/0.2$ (100 games) & score decreases with $\epsilon$ $\rightarrow$ 1613 / 1745 / 1785 / 1607: a little exploration \emph{helps} & \fail \\
 P7 & preprocessing on 3000 real frames & range, crop, collisions $\rightarrow$ $[-128,27]$; one collision (Ms Pac-Man $=$ black) & \pass \\
@@ -94,25 +94,26 @@ an artefact of a few lucky games.
 rewards until the next life loss. Along 20 evaluation games we computed exactly that quantity and
 compared it with $Q(s_t,a_t)$. They are correlated (0.73), and the network overestimates by
 $+4.18$ on average (+37\%). This is the bias of the max operator in the target (T3), here amplified
-by $\gamma=0.99$.
+by $\gamma=0.99$. Double DQN reduces it on both seeds (\cref{tab:pm-bias}).
 
-\paragraph{P4 -- non-standard plot: Q around life losses} (\cref{fig:pm-lifeloss}). Life losses
-were aligned at step 0 (the step on which \texttt{lives} decreases) and $\max_aQ$ was averaged
-over the 40 events. The dotted line, the number of pixels that change between frames, separates the
-phases. About 18 steps before the life counter drops, the screen almost freezes: Ms Pac-Man has
-been caught and the death animation plays. Q collapses at exactly this point (14 $\to$ 6). This is
-the predicted behaviour: from here the next transition into the life loss is a terminal with no
-further reward. Q also declines slowly (15.3 $\to$ 14.0) in the 60 steps before the catch. During
-the 30-step respawn pause it is constant, and it jumps back to ${\approx}14$ when play resumes. The
-residual value of ${\approx}6$ in the last steps before the terminal (true value ${\approx}0$) is part of
-the overestimation measured in P3.
+\paragraph{P4 -- non-standard plot: Q around life losses} (\cref{fig:pm-lifeloss}). In 20
+evaluation games per run, life losses were aligned at step 0 (the step on which \texttt{lives}
+decreases), and $\max_aQ$ was averaged over the 40 events of each run. The dotted line, the number of
+pixels that change between frames, separates the phases. About 18 steps before the life counter drops,
+the screen almost freezes: Ms Pac-Man has been caught and the death animation plays. In all four runs
+Q collapses at exactly this point (DQN seed 0: 15.1 at $-80$ $\to$ 6.0 at $-5$). This is the predicted
+behaviour: from here the next transition into the life loss is a terminal with no further reward. Q
+also declines slowly in the 60 steps before the catch. During the 30-step respawn pause it is
+constant, and it jumps back when play resumes (13.7 at $+40$). The true value in the last steps
+before the terminal is ${\approx}0$. DQN still predicts 5.7--6.0 there, Double DQN 2.1--4.2. This is
+the same ordering as in P3, seen at the states where the bias is easiest to measure.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\linewidth]{mspacman/tests/p4_q_around_life_loss.png}
-\caption{P4 (non-standard plot). Event-triggered average of $\max_aQ$ around 40 life losses (band:
-interquartile range), with the number of changed pixels (dotted) marking the catch, the death
-animation and the respawn pause.}
+\caption{P4 (non-standard plot). Event-triggered average of $\max_aQ$ around the life losses of each
+run (40 per run; band: interquartile range), with the number of changed pixels (dotted, first run)
+marking the catch, the death animation and the respawn pause.}
 \label{fig:pm-lifeloss}
 \end{figure}
 

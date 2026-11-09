@@ -1,0 +1,26 @@
+\paragraph{DQN vs Double DQN (2 seeds each).} All runs learn: in 500 evaluation games each scores
+1751--1836 on average. Pooled over seeds, Double DQN scores 1807.6 against 1784.0 for DQN; the
+difference of 23.5 points is not significant (Welch $p=0.31$, Mann--Whitney $p=0.10$; 1000 games per
+algorithm). The two algorithms differ clearly in their value estimates, as theory predicts (P3,
+\cref{tab:pm-bias}): Double DQN overestimates the clipped Monte-Carlo return much less (+9\% and +18\%
+against +37\% and +51\%, lower on both seeds), and its probe-state Q settles lower (17.0 vs 19.7--20.6).
+This is the MsPacman counterpart of T3, the toy MDP where the max-operator bias is isolated. On
+CartPole with $\gamma=0.99$ Double DQN did \emph{not} remove the bias (V1g), because there the error
+comes from bootstrapping with function approximation, not from the max over noisy estimates. As a
+side check of determinism, the DQN and Double DQN runs with seed 1 produce identical scores for their
+first 105 episodes: the two algorithms differ only in the target, so the games stay identical until
+the first gradient steps change a greedy action.
+
+\begin{table}[H]
+\centering\small
+\caption{P3 per run: mean $Q(s_t,a_t)$ vs the clipped, life-loss-terminated discounted Monte-Carlo
+return over 20 evaluation games ($\epsilon=0.01$).}
+\label{tab:pm-bias}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+run & mean $Q$ & mean MC return & bias & relative bias & corr$(Q,G)$ \\
+\midrule
+\inputtable{../results/mspacman/tests/p3_table.tex}
+\bottomrule
+\end{tabular}
+\end{table}

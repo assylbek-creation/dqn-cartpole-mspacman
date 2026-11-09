@@ -5,7 +5,8 @@ circular buffer (capacity 37, history 4) so that wrap-around and episode boundar
 Every frame is a unique integer (episode id * 1000 + t), so each sampled stacked state can be compared
 exactly with the stack built from the true episode history (first frame repeated at the start).
 
-    python dqn/check_replay.py        # prints the number of checked samples and the failure count
+    python dqn/check_replay.py        # prints the number of checked samples and the failure count;
+                                      # then runs two broken buffers (mutants) that must be detected
 """
 import os
 import sys
@@ -59,6 +60,31 @@ def main(capacity=37, h=4, n_episodes=3000, seed=0):
     return fails
 
 
+def mutants():
+    """Check of the check: two deliberately broken buffers must produce mismatches."""
+    orig_ok, orig_stack = FrameReplayBuffer.sampleable, FrameReplayBuffer.stack
+
+    def no_wrap_exclusion(self, idx):        # forget that the oldest slots lost their history
+        idx = np.asarray(idx)
+        return self.valid[idx] & ((idx - self.ptr) % self.N != self.N - 1)
+
+    def naive_stack(self, idx):              # stacks that cross episode boundaries
+        idx = np.asarray(idx)
+        return self.frames[(idx[:, None] - np.arange(self.h - 1, -1, -1)[None, :]) % self.N]
+
+    FrameReplayBuffer.sampleable = no_wrap_exclusion
+    print("mutant 1 (no wrap-around exclusion):", end=" ")
+    m1 = main()
+    FrameReplayBuffer.sampleable = orig_ok
+    FrameReplayBuffer.stack = naive_stack
+    print("mutant 2 (stacks cross episode boundaries):", end=" ")
+    m2 = main()
+    FrameReplayBuffer.stack = orig_stack
+    return m1 > 0 and m2 > 0
+
+
 if __name__ == "__main__":
     f = main() + main(capacity=50, h=1, seed=1) + main(capacity=1000, h=4, seed=2)
-    sys.exit(1 if f else 0)
+    detected = mutants()
+    print("correct buffer: %d mismatches; both mutants detected: %s" % (f, detected))
+    sys.exit(1 if f or not detected else 0)

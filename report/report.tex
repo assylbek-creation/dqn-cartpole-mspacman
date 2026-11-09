@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks=false,colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!70!black,citecolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\graphicspath{{../results/}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\lstset{basicstyle=\footnotesize\ttfamily,breaklines=true,columns=fullflexible,
+        frame=single,rulecolor=\color{gray!50},backgroundcolor=\color{gray!6},
+        xleftmargin=4pt,xrightmargin=4pt,aboveskip=4pt,belowskip=4pt,keepspaces=true}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small MLDS 490 -- Assignment 2}
+\rhead{\small Asylbek Oteubayev}
+\cfoot{\thepage}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\repo}{\href{https://github.com/assylbek-creation/advanced_alg_hw2}{\texttt{https://github.com/assylbek-creation/advanced\_alg\_hw2}}}
+\newcommand{\pass}{\textcolor{green!45!black}{\textbf{pass}}}
+\newcommand{\fail}{\textcolor{red!70!black}{\textbf{fail}}}
+\newcommand{\partl}{\textcolor{orange!80!black}{\textbf{partly}}}
+
+\makeatletter\newcommand{\inputtable}[1]{\@@input #1 }\makeatother
+\input{numbers.tex}
+
+\begin{document}
+
+% ================================================================ title
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\LARGE\bfseries Assignment 2\par}
+\vspace{0.3cm}
+{\Large Deep Q-Network on CartPole-v1 and MsPacman-v5\par}
+\vspace{0.5cm}
+{\large MLDS 490 -- Advanced Algorithms for AI\par}
+\vspace{0.8cm}
+{\large Asylbek Oteubayev\par}
+\vspace{1.0cm}
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{0.92\linewidth}{\centering\vspace{6pt}
+{\large\bfseries Source code}\\[6pt]
+\begin{tabular}{rl}
+GitHub username: & \texttt{assylbek-creation}\\
+Repository:      & \texttt{advanced\_alg\_hw2}\\
+Link:            & \repo
+\end{tabular}\vspace{6pt}}}
+
+\vspace{1.0cm}
+\begin{minipage}{0.92\linewidth}
+\small
+\textbf{Summary.}
+One DQN implementation (neural network, frame-level replay buffer, target network; Huber loss,
+gradient clipping, $\epsilon$ and learning-rate schedules, optional Double DQN) is used for both games.
+\textbf{CartPole-v1} ($\gamma=0.95$, 5 seeds, 1200 episodes, ${\approx}3$ minutes each on a laptop CPU):
+the network selected on validation episodes keeps the pole up for all 500 steps in
+\textbf{2496 of 2500} test episodes (5 seeds $\times$ 500 episodes; seeds 0, 1, 3: $500.00\pm0.00$).
+\textbf{MsPacman-v5} ($\gamma=0.99$, \PMepisodes{} episodes, \PMsteps{} environment steps on one GPU): the
+reported network scores \PMheadline{} over 500 evaluation episodes, against $\PMrandom$ for a
+uniformly random policy; the 100-episode moving average of the training score rises from
+\PMmafirst{} to \PMmalast{}.
+The validation experiments check DQN against closed-form predictions: $Q^*$ of toy MDPs (exact
+to $10^{-4}$), $Q\to1/(1-\gamma)$ for three discount factors and two reward scales, the time-limit
+bootstrap, the Huber-loss fixed point, Monte-Carlo returns, and the behaviour around life losses.
+\end{minipage}
+
+\vspace{0.8cm}
+\begin{minipage}{0.92\linewidth}
+\small
+\textbf{Where to find what} (assignment item $\rightarrow$ location)\\[3pt]
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+GitHub username, repository, link & this page \\
+How to run the code (every experiment and test) & \cref{sec:run} \\
+Implementation (network, replay buffer, target network) & \cref{sec:impl} \\
+Core validation on toy MDPs with known $Q^*$ & \cref{sec:toy} \\
+CartPole: (i) max-Q plot, (ii) reward plot, (iii) 500-episode histogram & \cref{fig:cp-maxq,fig:cp-rewards,fig:cp-hist} \\
+CartPole: all seeds, edge cases, validation tests V1--V6 & \cref{tab:cp-seeds}, \cref{sec:cp-edge}, \cref{sec:cp-tests} \\
+MsPacman: (i) max-Q plot, (ii) reward plot, (iii) 500-episode histogram & \cref{fig:pm-maxq,fig:pm-rewards,fig:pm-hist} \\
+MsPacman: runs, edge cases, validation tests P1--P10 & \cref{tab:pm-runs}, \cref{sec:pm-edge}, \cref{sec:pm-tests} \\
+Non-standard plots & \cref{fig:cp-policy} (policy/action-gap maps), \cref{fig:pm-lifeloss} (Q around
+life losses), \cref{fig:pm-saliency} (saliency), \cref{fig:cp-mc} (Q vs MC return over time) \\
+Additional 3 months & \cref{sec:future} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\vfill
+{\small November 2026\par}
+\end{titlepage}
+\setcounter{page}{2}
+
+\tableofcontents
+\clearpage
+
+% ================================================================ run
+\section{How to run the code}\label{sec:run}
+
+All commands are run from the repository root with Python 3.12.
+\begin{lstlisting}
+python3.12 -m venv env && source env/bin/activate
+pip install -r requirements.txt     # torch 2.14.1, gymnasium[atari] 1.4.0, ale-py 0.12.1, numpy, matplotlib, scipy
+\end{lstlisting}
+
+\paragraph{Core checks (\cref{sec:toy}).}
+\begin{lstlisting}
+python dqn/check_replay.py     # replay buffer vs brute-force reference (episode boundaries, wrap-around), ~5 s
+python dqn/toy_tests.py        # T1-T3: DQN on toy MDPs with known Q*, ~2.5 min -> results/toy/
+\end{lstlisting}
+
+\paragraph{CartPole-v1 (\cref{sec:cartpole}).} Training (CPU, ${\approx}3$ min), model selection on
+validation seeds, 500-episode test evaluation (plot (iii)), plots (i)--(ii):
+\begin{lstlisting}
+python dqn/train.py --game cartpole --seed 0 --out results/cartpole/main/s0
+python dqn/select_checkpoint.py --run results/cartpole/main/s0 --episodes 100 --min-episode 300
+python dqn/evaluate.py --ckpt results/cartpole/main/s0/selected.pt --episodes 500
+python dqn/plots.py --run results/cartpole/main/s0 --title "CartPole-v1 (seed 0)"
+python dqn/cartpole_summary.py   # table and figure over the 5 seeds -> results/cartpole/summary/
+\end{lstlisting}
+Validation experiments V1--V6 (\cref{sec:cp-tests}): 24 training runs listed in
+\path{scripts/cartpole_test_jobs.txt} (${\approx}15$ minutes with 10 processes), then the analysis:
+\begin{lstlisting}
+xargs -P 10 -L 1 sh -c 'out=$0; python dqn/train.py --game cartpole --quiet "$@" --out $out' \
+      < scripts/cartpole_test_jobs.txt
+python dqn/cartpole_tests.py          # all of V1-V6, or e.g. "python dqn/cartpole_tests.py v2 v4"
+\end{lstlisting}
+
+\paragraph{MsPacman-v5 (\cref{sec:pacman}).} One run on a GPU (or \texttt{--device mps} on a Mac):
+\begin{lstlisting}
+python dqn/train.py --game mspacman --seed 0 --out results/mspacman/dqn_s0              # DQN
+python dqn/train.py --game mspacman --seed 0 --double --out results/mspacman/ddqn_s0    # Double DQN
+sbatch slurm/pacman_train.sh      # the 3 configurations of slurm/pacman_configs.txt on Quest (1 GPU each)
+python dqn/evaluate.py --ckpt results/mspacman/ddqn_s0/final.pt --episodes 500 --eps 0.01 --n-envs 16
+python dqn/plots.py --run results/mspacman/ddqn_s0 --title "MsPacman-v5, Double DQN"
+python dqn/pacman_tests.py --runs results/mspacman/dqn_s1_mac results/mspacman/ddqn_s1_mac  # P1-P10
+\end{lstlisting}
+\texttt{train.py} writes \path{config.json}, \path{train.csv} (one row per episode: score, length,
+three max-Q statistics, $\epsilon$, learning rate, loss, TD error, lives lost),
+\path{eval.csv} (periodic greedy evaluation), \path{best.pt}, \path{final.pt} and snapshots. All
+hyperparameters are command-line flags (\texttt{python dqn/train.py -h}); the defaults are the
+values used in this report.
+
+% ================================================================ implementation
+\section{Implementation}\label{sec:impl}
+
+\paragraph{Algorithm.} Standard DQN (Mnih et al., 2015). The agent acts $\epsilon$-greedily with
+respect to the online network $Q_\theta$; every transition goes to a replay buffer; every
+\texttt{train-freq} steps a uniformly sampled mini-batch is used to minimise the Huber loss
+between $Q_\theta(s,a)$ and the target
+\[
+y = r + \gamma\,(1-\mathrm{terminated})\;\max_{a'} Q_{\bar\theta}(s',a')
+\qquad\text{(Double DQN: } Q_{\bar\theta}(s',\arg\max_{a'} Q_\theta(s',a'))\text{)},
+\]
+where $Q_{\bar\theta}$ is the target network (hard copy every $C$ steps, or Polyak averaging
+$\bar\theta\leftarrow(1-\tau)\bar\theta+\tau\theta$). Gradients are clipped to norm 10. Only
+\emph{termination} removes the bootstrap term; a time-limit \emph{truncation} keeps it
+(\cref{sec:cp-edge}).
+
+\paragraph{Code} (\path{dqn/}). \path{replay.py}: frame-level circular replay buffer;
+\path{agent.py}: networks, TD update, target sync, schedules; \path{envs.py}: environments, the
+assignment's \texttt{preprocess\_observation} (verbatim), frame stacking; \path{train.py}: training
+loop and logging; \path{evaluate.py}: batched roll-outs and histograms; \path{plots.py}: plots (i)
+and (ii); \path{select_checkpoint.py}: model selection on validation seeds; \path{toy_tests.py},
+\path{check_replay.py}, \path{cartpole_tests.py}, \path{pacman_tests.py}: validation.
+
+\paragraph{Replay buffer.} One buffer serves both games. Each observation frame is stored once
+(MsPacman: one $88\times80$ \texttt{int8} frame, 7\,KB; a stacked state would cost 4$\times$ more
+and the next state another 4$\times$). Slot $i$ holds the frame of $s_t$ together with
+$(a_t,r_t,\text{terminated}_t)$, and the next frame goes to slot $i+1$. A stacked state is rebuilt at
+sampling time from slots $i-3,\dots,i$, stopping at the first frame of the episode (which is
+repeated, the same convention as the frame stack at reset). The episode's last frame is always
+stored, so truncated transitions have a next state to bootstrap from. The edge cases of this design
+are listed in \cref{sec:cp-edge,sec:pm-edge} and tested in \cref{sec:toy}.
+
+\paragraph{Networks.} CartPole: MLP $4\to128\to128\to2$ (ReLU). MsPacman: the Nature-DQN CNN on the
+stack of the last 4 preprocessed frames ($4\times88\times80$, scaled to $[-1,1)$):
+conv $32{\times}8{\times}8$/4 -- conv $64{\times}4{\times}4$/2 -- conv $64{\times}3{\times}3$/1 --
+FC 512 -- 9 outputs.
+
+\paragraph{The three max-Q statistics (plot (i)).} Every episode logs
+(a) the mean over the episode's steps of $\max_a Q(s_t,a)$ (states the agent actually visits),
+(b) the maximum of the same quantity over the episode, and
+(c) the mean of $\max_a Q$ over 1000 \emph{fixed} probe states sampled once from the replay buffer
+when learning starts (as in Mnih et al., 2015). (c) is independent of where the current policy
+goes, so it is the cleanest learning curve for the value estimate.
+
+% ================================================================ toy
+\section{Core validation on toy MDPs with known $Q^*$}\label{sec:toy}
+
+These tests run the \emph{same} \texttt{DQNAgent} and \texttt{FrameReplayBuffer} as the games
+(\path{dqn/toy_tests.py}, \path{dqn/check_replay.py}); results in \path{results/toy/toy_tests.json}
+and \cref{fig:toy}.
+
+\begin{itemize}
+\item \textbf{Replay buffer vs brute force.} 9000 episodes of random length 1--12 (half terminated,
+half truncated) through buffers of capacity 37 and 1000 (history 4) and 50 (history 1), so that
+wrap-around and episode boundaries happen constantly. Every frame is a unique integer, so each of
+the 144\,000 sampled $(s,a,r,s',\text{terminated})$ tuples can be compared with the stack built from
+the true episode history. \textbf{0 mismatches}. Check of the check: two deliberately broken buffers are
+run through the same comparison and must fail: ignoring that the oldest slots lost their history
+after a wrap-around gives 2794 mismatches, and stacks that cross episode boundaries give 19\,302
+(\path{results/toy/check_replay.txt}).
+\item \textbf{T1 chain} (8 states, reward $+1$ on reaching the end, $\gamma=0.9$, time limit 30):
+$Q^*(s,\text{right})=\gamma^{6-s}$, $Q^*(s,\text{left})=\gamma V^*(\max(s-1,0))$. Learned vs exact:
+$\max_{s,a}|Q-Q^*| \le \Toneerr$ over the 3 seeds; greedy policy is ``right'' in every state.
+\item \textbf{T2 corridor} (reward $+1$ every step, never terminates, time limit 50). With correct
+bootstrapping $Q^*=1/(1-\gamma)$: predicted 10.000, learned \TtwoA{} ($\gamma=0.9$); predicted
+2.000, learned \TtwoE{} ($\gamma=0.5$). Treating the truncation as terminal makes $1/50$ of the
+targets equal to $r$; with the MSE loss the fixed point is $1/(1-\gamma(1-1/50))=8.475$; with the
+Huber loss the large (clipped) terminal errors move it to 9.796 (the fixed point is between the mean
+and the median of the targets; \texttt{corridor\_fixed\_point}). Learned: \TtwoB{} (MSE, batch 64),
+\TtwoC{} (MSE, batch 1024), \TtwoD{} (Huber). The ordering $10 > 9.80 > 8.48$ and the effect of the
+loss are reproduced. The remaining upward gap of the MSE runs shrinks with the batch size
+(0.32$\to$0.16), consistent with Adam's sign-like steps on rare, large negative gradients pulling
+the estimate towards the median of the targets.
+\item \textbf{T3 overestimation.} $A\xrightarrow{r=0}B$, then 10 actions with reward
+$\mathcal N(0,1)$; $Q^*\equiv0$. Vanilla DQN: $\max_a Q(A,a)=\TthreeV$; Double DQN: \TthreeD{}
+(10 seeds; lower for Double DQN in \TthreeWins{} of 10 paired seeds). The bias $\gamma\,\E[\max_a \hat Q(B,a)]>0$
+of the max operator is reproduced and Double DQN reduces it, as predicted.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{toy/toy_tests.png}
+\caption{Toy MDPs. Left: T1, learned Q (crosses) on top of the exact $Q^*$ (circles). Middle: T2,
+predicted fixed point vs learned mean Q (correct bootstrapping, truncation-as-terminal with MSE and
+Huber losses, two discount factors). Right: T3, overestimation of $\max_a Q(A,a)$ (true value 0) by
+vanilla and Double DQN, dots = seeds.}
+\label{fig:toy}
+\end{figure}
+
+% ================================================================ cartpole
+\section{CartPole-v1}\label{sec:cartpole}
+
+\subsection{Setup}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+discount & $\gamma=0.95$ (assignment) \\
+network / optimiser & MLP 4--128--128--2, Adam, lr $10^{-3}$ linearly decayed to $10^{-5}$ over the first 150\,000 steps \\
+replay & capacity $10^6$ (larger than a whole run, ${\approx}3\times10^5$ transitions: nothing is ever forgotten), batch 128, learning starts after 1000 steps, one update per step \\
+target network & Polyak averaging, $\tau=0.005$ every step \\
+exploration & $\epsilon$: 1 $\to$ 0.02 linearly over 10\,000 steps \\
+loss & Huber ($\delta=1$), gradient norm clipped at 10 \\
+budget & 1200 episodes; greedy evaluation (20 episodes) every 10 episodes; snapshot every 25 episodes \\
+\bottomrule
+\end{tabularx}
+
+\paragraph{How the hyperparameters were found.} The first configuration (lr $5\cdot10^{-4}$
+constant, batch 64, buffer $10^5$, hard target update every 500 steps) learned $Q\approx20$ but
+the greedy policy lasted only 100--300 steps. Every failure was the cart leaving the track, never
+the pole falling (V5). With $\gamma=0.95$ an event 100 steps ahead is weighted by
+$0.95^{100}\approx0.006$, so the drift is visible only through tiny differences between Q-values,
+and these must be estimated precisely. Larger batches, lr decay and soft target updates (less noise
+in $Q$) solved it (3/3 seeds in the tuning runs). A buffer that never overwrites prevents the
+collapse of the final policy seen when old failure transitions are forgotten.
+
+\paragraph{Which network is evaluated.} Training-time evaluation and final testing use disjoint
+reset seeds. During training, 20 greedy episodes every 10 episodes select \path{best.pt}. After
+training, \path{select_checkpoint.py} evaluates every snapshot (episode $\ge300$),
+\path{best.pt} and \path{final.pt} on 100 \emph{validation} episodes (seeds $5\cdot10^6+i$) and keeps
+the best as \path{selected.pt}. Plot (iii) uses 500 \emph{test} episodes (seeds $2026+i$) of
+\path{selected.pt}. \cref{tab:cp-seeds} also reports \path{best.pt} and \path{final.pt}: DQN's final
+network is not always its best one (seeds 2 and 4), a known instability we do not hide.
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{cartpole/main/s0/plot_maxq.png}
+\caption{(i) CartPole, seed 0: max Q-value vs training episode. The visited-state curve converges to
+the value of never failing, $1/(1-\gamma)=20$ (dashed). The probe-state curve stays slightly lower
+(18.5) because the probe states come from the first, mostly random episodes and include states
+close to failure, whose true value is below 20.}
+\label{fig:cp-maxq}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{cartpole/main/s0/plot_rewards.png}
+\caption{(ii) CartPole, seed 0: episode reward of the training episodes (with $\epsilon=0.02$
+exploration) and its 100-episode moving average; green: mean of the periodic greedy evaluations
+(20 episodes each). Greedy evaluation reaches 500 long before the $\epsilon$-greedy training
+episodes do, because a random action every ${\sim}50$ steps occasionally pushes the cart
+towards the edge.}
+\label{fig:cp-rewards}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{cartpole/main/s0/hist_selected.png}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{cartpole/main/s4/hist_selected.png}\end{subfigure}
+\caption{(iii) 500 greedy test episodes of the selected network. Left: seed 0 (headline),
+$500.00\pm0.00$ (all 500 episodes reach the limit). Right: seed 4, the worst seed,
+$499.75\pm3.88$ (497/500 reach 500). The histograms of all seeds and networks are in
+\texttt{results/cartpole/main/s*/hist\_*.png}.}
+\label{fig:cp-hist}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{All 5 seeds (no cherry-picking). Test: 500 greedy episodes, mean $\pm$ std.
+``Max MA100'': best 100-episode moving average of the $\epsilon$-greedy training reward.
+``Q'': episode mean of $\max_a Q$ on visited states, last 100 training episodes (prediction 20).}
+\label{tab:cp-seeds}
+\begin{tabular}{@{}cccccccc c@{}}
+\toprule
+seed & sel.\ ep. & selected: test & =500 & best ep. & \texttt{best.pt}: test & \texttt{final.pt}: test & max MA100 & Q \\
+\midrule
+\inputtable{../results/cartpole/summary/table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{cartpole/summary/all_seeds.png}
+\caption{All 5 seeds: training moving average (left) and probe-state max Q (right).}
+\label{fig:cp-allseeds}
+\end{figure}
+
+\subsection{Edge cases}\label{sec:cp-edge}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Time-limit truncation is not termination.} At step 500 Gymnasium returns
+\texttt{truncated=True}. The state does not contain the time, so the true value of $s_{500}$ is
+still ${\approx}20$. The target therefore keeps $\gamma\max_{a'}Q(s',a')$ for truncations, and the
+final frame is stored so that $s'$ exists. Verified by T2 (exact prediction), V2 (Q at $t=499$ is 20.09
+while the Monte-Carlo return is 1, \cref{fig:cp-mc}), and the ablation in V1.
+\item \textbf{Termination masks the bootstrap} (pole $>12^\circ$ or $|x|>2.4$): $y=r$. Verified by
+hand in V4 (targets computed in numpy, difference 0).
+\item \textbf{Episode boundaries in the replay buffer.} The next state of the last transition of an
+episode is never the first state of the next episode, and the oldest slots are never sampled after
+the buffer wraps. Verified by \path{check_replay.py} (0 mismatches over 144\,000 samples).
+\item \textbf{Learning before the buffer has data.} Updates start after 1000 steps; the probe set is
+drawn only then; sampling raises an error instead of looping forever if nothing is sampleable.
+\item \textbf{Long-horizon failures with a short discount.} With $\gamma=0.95$ the cart drift is a
+long-horizon event (V5); it is handled by precise Q estimation (setup above) and by model selection
+on validation episodes, not by changing $\gamma$ or shaping the reward.
+\item \textbf{Instability of the final network.} DQN can degrade after having solved the task (seed 2
+final: 294.7). Handled by periodic evaluation and validation-based selection with seeds disjoint
+from the test seeds. All three networks are reported (\cref{tab:cp-seeds}).
+\item \textbf{Ties and indifference.} Near the upright position both actions keep the pole up, so
+$|Q(s,\text{right})-Q(s,\text{left})|$ is tiny (median 0.006 on visited states, V6). \texttt{argmax}
+breaks exact ties by the first action, and no learning step depends on the tie-break.
+\item \textbf{Reproducibility.} All randomness (torch, numpy, environment, action space, replay
+sampling) is seeded. Two runs with the same seed give bit-identical training curves (V3).
+\end{enumerate}
+
+\subsection{Validation tests}\label{sec:cp-tests}
+
+\begin{table}[H]
+\centering\small
+\caption{CartPole validation experiments. Code: \texttt{dqn/cartpole\_tests.py}; outputs:
+\texttt{results/cartpole/tests/}. Groups of 3 seeds unless noted; ``greedy'' is the mean length of
+100 greedy episodes of the final network.}
+\label{tab:cp-tests}
+\begin{tabularx}{\linewidth}{@{}lL{4.3cm}Xc@{}}
+\toprule
+& what is changed / measured & prediction $\rightarrow$ result & \\
+\midrule
+V1a & discount $\gamma=0.9 / 0.95 / 0.99$ & $Q\to1/(1-\gamma)=10/20/100$ $\rightarrow$ $9.62 / 19.59 / 182.2$ & \partl \\
+V1b & reward $\times2$ & $Q\to40$, same policy $\rightarrow$ $39.86$; best networks reach 498.1 & \pass \\
+V1c & reward $-1$ per step (the agent is paid to end the episode) & episodes shorter than random (22.2) $\rightarrow$ 8.76; $Q$ predicted from the episode lengths $-4.33$ $\rightarrow$ $-4.30$ & \pass \\
+V1d & no target network (bootstrap from the online net) & unstable $\rightarrow$ Q diverges to $5.8\cdot10^{7}$, episodes 9.4 steps & \pass \\
+V1e & replay = last 128 transitions only & less stable $\rightarrow$ not worse here (greedy 492.7 vs 428.2) & \fail \\
+V1f & truncation treated as terminal & lower Q by the fixed-point formula: 19.84 $\rightarrow$ 19.79 (effect too small to resolve, $p=0.1\%$); greedy final 250.2 vs 428.2 & \partl \\
+V1g & $\gamma=0.99$ with Double DQN & less overestimation $\rightarrow$ 171.2 vs 182.2, still $>100$ & \fail \\
+V2 & Q vs Monte-Carlo return over time, 20 greedy episodes & $Q\approx G_t$ for $t<400$, $Q\approx20$ at $t=499$ $\rightarrow$ mean $|Q-G_t|=0.11$ ($+0.09$ bias), $Q_{499}=20.09$ vs $G_{499}=1$ & \pass \\
+V3 & determinism: same seed twice; fixed start state & identical $\rightarrow$ bit-identical curves; 5/5 identical episodes & \pass \\
+V4 & first 10 training steps by hand & numpy target $=$ agent target; each step moves $Q(s,a)$ towards $y$ $\rightarrow$ max difference 0.0; 10/10 & \pass \\
+V5 & cause of failed test episodes (1000 per network) & cart position, not pole angle $\rightarrow$ selected nets: 6 failures in 5000, all cart position & \pass \\
+V6 & greedy policy over $(\theta,\dot\theta)$, \cref{fig:cp-policy} & push towards the fall on critical states $\rightarrow$ 101/101 probe states & \pass \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{V1 -- changing the problem and checking the predicted response} (\cref{fig:cp-v1}).
+CartPole pays $+1$ per step, so a policy that never fails has value $\sum_k\gamma^k=1/(1-\gamma)$.
+For $\gamma=0.9$ and $0.95$ the learned value on visited states matches (9.62, 19.59; slightly
+below because the averages include the last states of failed episodes). Scaling the reward by 2
+doubles Q (39.86) and leaves the task solvable. The most informative change is a reward of $-1$ per
+step: the termination now becomes desirable. The agent learns to drop the pole in 8.8 steps (random
+policy: 22.2). The predicted value of its visited states, computed from its own episode lengths $L$ as
+$-\frac{1}{L}\sum_{t<L}(1-\gamma^{L-t})/(1-\gamma)$, is $-4.33$ against $-4.30$ learned.
+Removing the target network makes the bootstrap chase itself: Q diverges to $5.8\cdot10^7$ and the
+policy is worse than random.
+
+Two predictions failed, and we report them. (1) Replaying only the last 128 transitions was
+\emph{not} harmful on CartPole: with a short horizon ($\gamma=0.95$), soft target updates and a
+low final lr, correlated mini-batches did not destabilise learning. (2) With $\gamma=0.99$, $Q$
+rises above 100 in 64\% of the episodes. Since every reward is $+1$, no return can exceed
+$1/(1-\gamma)=100$, so any $Q>100$ is a certificate of overestimation. We predicted that Double DQN
+would fix it, but it barely changes it (57\% of episodes above the bound). The bias is therefore not
+the max-operator bias that Double DQN targets (T3) but the instability of bootstrapping with
+function approximation, whose errors are amplified by the effective horizon $1/(1-\gamma)$. This is
+also why the assignment's $\gamma=0.95$ is the easier setting. Truncation-as-terminal lowers the
+predicted fixed point only from 20 to 19.84 because just 0.1\% of transitions are truncations, which
+is within seed noise. The clean test of this edge case is therefore T2, where the effect is large.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{cartpole/tests/v1_ablations.png}
+\caption{V1. Left: episode mean of $\max_a Q$ (symlog axis) for each change, dashed = prediction.
+Right: greedy performance of the final network (blue; dots = seeds) and of the best periodic
+evaluation network (orange). For ``reward $-1$'' the orange bar is meaningless (best.pt is selected
+by game score, the opposite of that agent's objective).}
+\label{fig:cp-v1}
+\end{figure}
+
+\paragraph{V2 -- Q vs Monte-Carlo return, and the time limit.} Along 20 greedy episodes of the
+selected seed-0 network, $Q(s_t,a_t)$ is compared with the discounted return actually obtained
+(\cref{fig:cp-mc}). For $t<400$ the mean absolute difference is 0.11 (a $+0.09$, i.e.\ 0.5\%,
+overestimation). Near $t=500$ the Monte-Carlo return falls to 1 because the episode is cut, while
+$Q$ stays at 20. This is correct: the time limit is not part of the state, and adding the bootstrap
+$\gamma^{500-t}\max_aQ(s_{500},a)$ to the Monte-Carlo return gives back $Q$ at every $t$ (mean
+difference 0.10).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{cartpole/tests/v2_q_vs_mc.png}
+\caption{V2. $Q(s_t,a_t)$ of the network (blue, band = min/max over 20 episodes) vs the
+discounted return obtained from $t$ (red) and the same return bootstrapped at the time limit (green).}
+\label{fig:cp-mc}
+\end{figure}
+
+\paragraph{V3 -- determinism.} Two training runs with seed 11 (150 episodes) produce
+bit-identical score, Q and loss curves. With the start state set to exactly $0$ and the greedy
+policy, 5 episodes are identical (length 500, same $\sum_t x_t$). The 500 test episodes of a
+solved network have std 0 because the only randomness left is the start state, and the policy
+handles all of them.
+
+\paragraph{V4 -- the first 10 steps, by hand.} Learning starts at step 1 with a batch made of the
+current transition. At every step the TD target is recomputed in numpy from the target network's
+weights ($y=r+\gamma(1-\mathrm{term})\max_{a'}Q_{\bar\theta}(s',a')$) and matches the agent's target
+exactly (max difference 0.0). One Adam step on that transition moves $Q(s,a)$ towards $y$ in 10/10
+steps (e.g.\ $t=0$: $Q=-0.048\to0.010$, target 1.014). The trace (state, Q-values, $\epsilon$,
+random/greedy action, reward, target) is in \path{results/cartpole/tests/v4_first_steps.json}.
+
+\paragraph{V5 -- how the remaining failures happen.} 1000 greedy episodes per network (seeds 0--4;
+best/final/selected): \emph{every} episode that ends before 500 ends because the cart leaves the
+track ($|x|>2.4$), except 6 pole-angle failures of the seed-4 \path{best.pt}. The selected networks
+fail 6 times in 5000 episodes. This confirms the diagnosis behind the hyperparameter choice.
+
+\paragraph{V6 -- non-standard plot: the policy over the $(\theta,\dot\theta)$ plane during
+training} (\cref{fig:cp-policy}). Colour = action gap $Q(s,\text{right})-Q(s,\text{left})$ at
+$x=\dot x=0$, black line = decision boundary, gold = states visited by the selected policy. Early
+(episode 25) the network has a rough linear rule. Later the action gap \emph{concentrates in two
+bands}: the states where the pole is falling and one action still saves it while the other does not.
+In the central region, where the selected policy actually lives, both actions keep the pole up and the
+gap is almost zero (median $|$gap$|$ on visited states 0.006; 95\% of them below 0.1). The physics
+check: on the probe states where the network has a clear preference ($|$gap$|>25\%$ of its maximum),
+its action agrees with ``push towards the side the pole is falling to'' ($\theta+0.5\dot\theta>0
+\Rightarrow$ right) in 101/101 states. The decision boundary in the low-gap region is therefore
+irrelevant noise, which explains why the full-grid agreement is only 59\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{cartpole/tests/v6_policy_maps.png}
+\caption{V6 (non-standard plot). Action gap of 5 snapshots and the selected network of seed 0 over
+pole angle and angular velocity.}
+\label{fig:cp-policy}
+\end{figure}
+
+% ================================================================ pacman
+\section{MsPacman-v5}\label{sec:pacman}
+\input{pacman_section.tex}
+
+% ================================================================ future
+\section{Additional 3 months: further validation and experiments}\label{sec:future}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Statistical power.} 10+ seeds per configuration for MsPacman (we have \PMnseeds{}),
+with bootstrap confidence intervals on learning curves and final scores, and a pre-registered
+comparison protocol (Agarwal et al., 2021: interquartile mean, performance profiles).
+\item \textbf{Ablations on MsPacman.} Each DQN component removed one at a time (target network,
+replay size, frame stack 1 vs 4, life-loss terminal on/off, reward clipping vs log-scaling, Huber vs
+MSE), each with several seeds, to measure its contribution on the hard task, where CartPole could not
+separate them (V1e).
+\item \textbf{Value accuracy at scale.} Track the Q-vs-Monte-Carlo bias (P3) through training for DQN
+and Double DQN, and test whether the CartPole $\gamma=0.99$ result (bias above the theoretical bound
+not fixed by Double DQN) persists with larger networks, n-step returns or a lower learning rate. Locate
+when and where in state space it appears.
+\item \textbf{Generalisation tests.} Evaluate on other mazes/levels of MsPacman, other game modes
+and difficulties (ALE \texttt{mode}/\texttt{difficulty}), with sticky actions on/off, and with
+random no-op starts, to separate a learned skill from a memorised trajectory.
+\item \textbf{Known-answer tests on richer toy problems.} Gridworlds with images as observations
+(the CNN path), where $Q^*$ is computable by value iteration, to check the image pipeline end to end
+in the same way T1 checks the vector pipeline.
+\item \textbf{Interpretability.} Saliency over whole episodes, relating attention to ghost distance;
+probing the penultimate layer for ghost positions and pellet counts; how the action gap changes when
+a ghost approaches.
+\item \textbf{Improvements.} Prioritised replay, dueling networks, n-step returns, distributional
+RL (Rainbow), each with the same seeds and evaluation protocol, plus a hyperparameter search (lr,
+target period, $\epsilon$ schedule) with a proper validation/test split of evaluation seeds.
+\item \textbf{CartPole robustness.} Perturbed physics (pole length, mass, force, sensor noise) to
+measure how brittle the near-zero action gap of V6 makes the policy, and failure prediction from $Q$
+(does $Q$ drop before the cart leaves the track?).
+\end{enumerate}
+
+\section*{References}
+\begin{itemize}[leftmargin=*]
+\item V.~Mnih et al., ``Human-level control through deep reinforcement learning'', \emph{Nature} 518, 2015.
+\item H.~van Hasselt, A.~Guez, D.~Silver, ``Deep reinforcement learning with double Q-learning'', AAAI 2016.
+\item F.~Pardo et al., ``Time limits in reinforcement learning'', ICML 2018.
+\item M.~Machado et al., ``Revisiting the Arcade Learning Environment'', JAIR 61, 2018 (sticky actions, evaluation protocol).
+\item R.~Agarwal et al., ``Deep reinforcement learning at the edge of the statistical precipice'', NeurIPS 2021.
+\item R.~Sutton, A.~Barto, \emph{Reinforcement Learning: An Introduction}, 2nd ed., 2018 (deadly triad, ch.~11).
+\end{itemize}
+
+\end{document}

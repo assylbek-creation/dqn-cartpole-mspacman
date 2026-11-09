@@ -13,3 +13,7 @@ mlds_assignment2.pdf
 !results/**/final.pt
 results/**/snapshots/
 results/**/probe_states.npy
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc

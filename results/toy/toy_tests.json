@@ -144,6 +144,7 @@
    "gamma": 0.9,
    "truncation_as_terminal": false,
    "loss": "huber",
+   "batch": 64,
    "predicted": 10.000000000000002,
    "learned_mean_Q": 10.006161053975424,
    "learned_per_seed": [
@@ -156,6 +157,7 @@
    "gamma": 0.9,
    "truncation_as_terminal": true,
    "loss": "mse",
+   "batch": 64,
    "predicted": 8.474576271186441,
    "learned_mean_Q": 8.792174339294434,
    "learned_per_seed": [
@@ -167,7 +169,21 @@
   {
    "gamma": 0.9,
    "truncation_as_terminal": true,
+   "loss": "mse",
+   "batch": 1024,
+   "predicted": 8.474576271186441,
+   "learned_mean_Q": 8.638388633728027,
+   "learned_per_seed": [
+    8.627398490905762,
+    8.705848693847656,
+    8.581918716430664
+   ]
+  },
+  {
+   "gamma": 0.9,
+   "truncation_as_terminal": true,
    "loss": "huber",
+   "batch": 64,
    "predicted": 9.79591836734694,
    "learned_mean_Q": 9.912579536437988,
    "learned_per_seed": [
@@ -180,6 +196,7 @@
    "gamma": 0.5,
    "truncation_as_terminal": false,
    "loss": "huber",
+   "batch": 64,
    "predicted": 2.0,
    "learned_mean_Q": 2.0,
    "learned_per_seed": [
@@ -192,6 +209,7 @@
    "gamma": 0.5,
    "truncation_as_terminal": true,
    "loss": "huber",
+   "batch": 64,
    "predicted": 1.9607843137254901,
    "learned_mean_Q": 1.9617016712824504,
    "learned_per_seed": [

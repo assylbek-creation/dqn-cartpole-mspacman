@@ -1,0 +1,6 @@
+capacity 37, history 4: 3000 episodes (1509 terminated, 1491 truncated), 48000 sampled transitions checked, 0 mismatches
+capacity 50, history 1: 3000 episodes (1482 terminated, 1518 truncated), 47984 sampled transitions checked, 0 mismatches
+capacity 1000, history 4: 3000 episodes (1503 terminated, 1497 truncated), 48000 sampled transitions checked, 0 mismatches
+mutant 1 (no wrap-around exclusion): capacity 37, history 4: 3000 episodes (1509 terminated, 1491 truncated), 48000 sampled transitions checked, 2794 mismatches
+mutant 2 (stacks cross episode boundaries): capacity 37, history 4: 3000 episodes (1509 terminated, 1491 truncated), 48000 sampled transitions checked, 19302 mismatches
+correct buffer: 0 mismatches; both mutants detected: True

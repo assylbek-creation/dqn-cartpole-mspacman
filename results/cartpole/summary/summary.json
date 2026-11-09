@@ -1,0 +1,122 @@
+[
+ {
+  "seed": 0,
+  "selected_ckpt": "ep01175.pt",
+  "selected_episode": 1175,
+  "test_selected": [
+   500.0,
+   0.0
+  ],
+  "n500_selected": 500,
+  "test_best": [
+   499.78,
+   3.499657126062495
+  ],
+  "best_episode": 1200,
+  "test_final": [
+   499.78,
+   3.499657126062495
+  ],
+  "first_ma100_ge_475": null,
+  "max_ma100": 412.79,
+  "steps": 293405,
+  "q_visited_last100": 19.854702388241364,
+  "minutes": 2.5683333333333334
+ },
+ {
+  "seed": 1,
+  "selected_ckpt": "ep00950.pt",
+  "selected_episode": 950,
+  "test_selected": [
+   500.0,
+   0.0
+  ],
+  "n500_selected": 500,
+  "test_best": [
+   499.824,
+   3.001503623186219
+  ],
+  "best_episode": 1170,
+  "test_final": [
+   499.002,
+   15.791579908292901
+  ],
+  "first_ma100_ge_475": null,
+  "max_ma100": 363.39,
+  "steps": 260267,
+  "q_visited_last100": 19.609765252905962,
+  "minutes": 2.305
+ },
+ {
+  "seed": 2,
+  "selected_ckpt": "best.pt",
+  "selected_episode": 760,
+  "test_selected": [
+   499.928,
+   1.6083581690655853
+  ],
+  "n500_selected": 499,
+  "test_best": [
+   499.928,
+   1.6083581690655853
+  ],
+  "best_episode": 760,
+  "test_final": [
+   294.714,
+   53.846970239745154
+  ],
+  "first_ma100_ge_475": null,
+  "max_ma100": 342.89,
+  "steps": 282266,
+  "q_visited_last100": 19.302254680014286,
+  "minutes": 2.51
+ },
+ {
+  "seed": 3,
+  "selected_ckpt": "ep01100.pt",
+  "selected_episode": 1100,
+  "test_selected": [
+   500.0,
+   0.0
+  ],
+  "n500_selected": 500,
+  "test_best": [
+   491.682,
+   43.4205582184292
+  ],
+  "best_episode": 1200,
+  "test_final": [
+   491.682,
+   43.4205582184292
+  ],
+  "first_ma100_ge_475": null,
+  "max_ma100": 357.69,
+  "steps": 259589,
+  "q_visited_last100": 19.980453454313377,
+  "minutes": 2.305
+ },
+ {
+  "seed": 4,
+  "selected_ckpt": "ep01075.pt",
+  "selected_episode": 1075,
+  "test_selected": [
+   499.752,
+   3.876402455886128
+  ],
+  "n500_selected": 497,
+  "test_best": [
+   498.27,
+   13.453218945665013
+  ],
+  "best_episode": 1180,
+  "test_final": [
+   375.82,
+   96.41072346995432
+  ],
+  "first_ma100_ge_475": null,
+  "max_ma100": 441.73,
+  "steps": 326707,
+  "q_visited_last100": 19.932754650838778,
+  "minutes": 2.871666666666667
+ }
+]

@@ -88,5 +88,15 @@
   "mannwhitney_p_greater": 5.221344980653439e-165,
   "cohens_d": 3.9142352140681864,
   "prob_superiority": 0.999546
+ },
+ "results/mspacman/ddqn_lrdecay_s0": {
+  "mean": 1680.14,
+  "std": 422.84581161458846,
+  "n": 500,
+  "welch_t": 72.77593734186962,
+  "welch_p": 2.4447142419948947e-289,
+  "mannwhitney_p_greater": 3.986246364160987e-165,
+  "cohens_d": 4.607364087155926,
+  "prob_superiority": 0.99972
  }
 }

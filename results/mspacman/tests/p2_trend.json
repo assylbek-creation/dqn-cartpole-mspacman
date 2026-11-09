@@ -38,5 +38,15 @@
   "spearman_rho": 0.779326239919968,
   "spearman_p": 0.0,
   "best_ma100": 1870.8
+ },
+ "results/mspacman/ddqn_lrdecay_s0": {
+  "episodes": 5000,
+  "first_k": 500,
+  "first_mean": 291.2,
+  "last_mean": 1702.94,
+  "mannwhitney_p": 6.468676182669399e-165,
+  "spearman_rho": 0.7766959657894889,
+  "spearman_p": 0.0,
+  "best_ma100": 1933.4
  }
 }

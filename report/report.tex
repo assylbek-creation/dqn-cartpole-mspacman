@@ -154,8 +154,8 @@ python dqn/train.py --game mspacman --seed 0 --double --out results/mspacman/ddq
 sbatch slurm/pacman_train.sh      # the 3 configurations of slurm/pacman_configs.txt on Quest (1 GPU each)
 python dqn/evaluate.py --ckpt results/mspacman/ddqn_s0/final.pt --episodes 500 --eps 0.01 --n-envs 16
 python dqn/plots.py --run results/mspacman/ddqn_s0 --title "MsPacman-v5, Double DQN"
-python dqn/pacman_summary.py --runs results/mspacman/{dqn_s0,ddqn_s0,dqn_s1_mac,ddqn_s1_mac} --ckpt final
-python dqn/pacman_tests.py --runs results/mspacman/{dqn_s0,ddqn_s0,dqn_s1_mac,ddqn_s1_mac}   # P1-P10, ~30 min
+python dqn/pacman_summary.py --runs results/mspacman/{dqn_s0,ddqn_s0,dqn_s1_mac,ddqn_s1_mac,ddqn_lrdecay_s0} --ckpt final
+python dqn/pacman_tests.py --runs results/mspacman/{dqn_s0,ddqn_s0,dqn_s1_mac,ddqn_s1_mac,ddqn_lrdecay_s0}   # P1-P10, ~30 min
 #   (P5, P6, P9, P10 use the first run; P1-P4, P8 compare all runs; P7 needs no network)
 \end{lstlisting}
 \texttt{train.py} writes \path{config.json}, \path{train.csv} (one row per episode: score, length,

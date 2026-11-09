@@ -123,7 +123,7 @@ def p1_baselines(runs, ckpt, out, n=500):
     bins = np.linspace(0, max(max(np.array(json.load(open(os.path.join(r, f"eval_{os.path.splitext(ckpt)[0]}.json")))
                                                     ["scores"]).max() for r in runs), rnd.max()), 50)
     ax.hist(rnd, bins=bins, alpha=0.6, label=f"uniform random policy (mean {rnd.mean():.0f})", color="gray")
-    for run, c in zip(runs, ["#4C72B0", "#C44E52", "#55A868", "#8172B3"]):
+    for run, c in zip(runs, ["#4C72B0", "#C44E52", "#55A868", "#8172B3", "#DD8452", "#937860"]):
         s = np.array(json.load(open(os.path.join(run, f"eval_{os.path.splitext(ckpt)[0]}.json")))["scores"])
         ax.hist(s, bins=bins, alpha=0.55, color=c, label=f"{os.path.basename(run)} (mean {s.mean():.0f})")
     ax.set_xlabel("episode score")
@@ -175,7 +175,7 @@ def mc_returns(r, life_lost, gamma=0.99):
 def p3_p4_p8(runs, ckpt, out, n=20, device="cpu"):
     res = {}
     fig, ax = plt.subplots(figsize=(7.5, 4))
-    for run, c in zip(runs, ["#4C72B0", "#C44E52", "#55A868", "#8172B3"]):
+    for run, c in zip(runs, ["#4C72B0", "#C44E52", "#55A868", "#8172B3", "#DD8452", "#937860"]):
         net, _ = load_net(os.path.join(run, ckpt), device)
         eps_ = play(net, n, eps=0.01, seed=4_000_000, device=device, record=True)
         q_all, g_all, windows, acts, chg = [], [], [], [], []

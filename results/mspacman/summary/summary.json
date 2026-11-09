@@ -66,5 +66,22 @@
   "eval_std": 539.0781802299181,
   "eval_eps": 0.01,
   "eval_n": 500
+ },
+ {
+  "run": "ddqn_lrdecay_s0",
+  "config": "Double DQN, lr decay",
+  "seed": 0,
+  "device": "Quest GPU",
+  "episodes": 5000,
+  "steps": 3483170,
+  "hours": 2.4384722222222224,
+  "ma100_first": 284.1,
+  "ma100_last": 1707.4,
+  "ma100_best": 1933.4,
+  "q_probe_last": 16.571062088012695,
+  "eval_mean": 1680.14,
+  "eval_std": 422.84581161458846,
+  "eval_eps": 0.01,
+  "eval_n": 500
  }
 ]

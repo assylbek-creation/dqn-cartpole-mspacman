@@ -1,5 +1,5 @@
-\paragraph{DQN vs Double DQN (2 seeds each).} All runs learn: in 500 evaluation games each scores
-1751--1836 on average. Pooled over seeds, Double DQN scores 1807.6 against 1784.0 for DQN; the
+\paragraph{DQN vs Double DQN (2 seeds each).} All five runs learn: in 500 evaluation games each scores
+1680--1836 on average. Pooled over seeds, Double DQN scores 1807.6 against 1784.0 for DQN; the
 difference of 23.5 points is not significant (Welch $p=0.31$, Mann--Whitney $p=0.10$; 1000 games per
 algorithm). The two algorithms differ clearly in their value estimates, as theory predicts (P3,
 \cref{tab:pm-bias}): Double DQN overestimates the clipped Monte-Carlo return much less (+9\% and +18\%
@@ -10,6 +10,15 @@ comes from bootstrapping with function approximation, not from the max over nois
 side check of determinism, the DQN and Double DQN runs with seed 1 produce identical scores for their
 first 105 episodes: the two algorithms differ only in the target, so the games stay identical until
 the first gradient steps change a greedy action.
+
+\paragraph{Learning-rate decay (one seed).} Double DQN with the learning rate decayed linearly to
+$0.25\times$ over 4\,M steps has the most accurate value estimate of all runs: its bias against the
+Monte-Carlo return is $-0.18$ ($-2\%$, \cref{tab:pm-bias}), and its Q five steps before a death is
+0.29, against a true value of ${\approx}0$ (P4). Its final network, however, scores 1680.1 $\pm$ 422.8,
+155 points below Double DQN without decay (Welch $p=3\cdot10^{-7}$). Its training average peaked at
+1933 and ended at 1707, so the final network is not its best one. With one seed we cannot say whether
+the decay or the seed is responsible. We report it as a negative result for this budget: a smaller
+step size buys calibration, not score.
 
 \begin{table}[H]
 \centering\small

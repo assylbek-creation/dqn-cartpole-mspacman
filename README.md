@@ -62,8 +62,9 @@ python dqn/train.py --game mspacman --seed 1 --device mps --out results/mspacman
 sbatch slurm/pacman_train.sh        # Quest: the 3 configurations of slurm/pacman_configs.txt, 1 GPU each
 python dqn/evaluate.py --ckpt results/mspacman/dqn_s0/final.pt --episodes 500 --eps 0.01 --n-envs 16   # plot (iii)
 python dqn/plots.py --run results/mspacman/dqn_s0 --title "MsPacman-v5, DQN"                          # plots (i), (ii)
-python dqn/pacman_summary.py --runs results/mspacman/*_s* --ckpt final                                 # comparison table
-python dqn/pacman_tests.py --runs <run dir> [<run dir> ...] --ckpt final.pt                            # P1-P10
+python dqn/pacman_summary.py --runs results/mspacman/{dqn_s0,ddqn_s0,dqn_s1_mac,ddqn_s1_mac} --ckpt final   # table
+python dqn/pacman_tests.py --runs results/mspacman/{dqn_s0,ddqn_s0,dqn_s1_mac,ddqn_s1_mac}   # P1-P10 (~30 min)
+# P5, P6, P9, P10 use the first run; P1-P4, P8 compare all runs; P7 needs no network
 ```
 
 | test | what it does | how it validates |

@@ -70,7 +70,7 @@ run & algorithm & seed & device & episodes & steps & hours & MA first & MA last 
 \toprule
 & what is changed / measured & prediction $\rightarrow$ result & \\
 \midrule
-P1 & trained net vs uniform random policy (500 games each) and constant actions & better than random $\rightarrow$ \PMheadmean{} vs 257.2; Welch $t=70.5$, $p<10^{-270}$; Cohen's $d=4.46$; $P(\text{trained}>\text{random})=0.99997$ & \pass \\
+P1 & trained nets vs uniform random policy (500 games each) and constant actions & better than random $\rightarrow$ DQN seed 0: \PMheadmean{} vs 257.2, Welch $t=70.5$, Cohen's $d=4.46$; every run: $d\ge3.9$, $p<10^{-240}$, $P(\text{trained}>\text{random})\ge0.9995$ & \pass \\
 P2 & first vs last 500 training games & improvement $\rightarrow$ 303 $\to$ 1884; Mann--Whitney $p<10^{-160}$; Spearman $\rho=0.80$ & \pass \\
 P3 & $Q(s,a)$ vs clipped, life-terminated Monte-Carlo return (20 games per run) & positive bias, smaller for Double DQN $\rightarrow$ DQN $+37\%$ / $+51\%$, Double DQN $+9\%$ / $+18\%$ (\cref{tab:pm-bias}) & \pass \\
 P4 & Q around 40 life losses per run (\cref{fig:pm-lifeloss}) & Q drops before the terminal $\rightarrow$ all 4 runs; DQN seed 0: 15.1 (80 steps before) $\to$ 6.0 (5 before), 13.7 after the respawn & \pass \\

@@ -1,0 +1,3 @@
+dqn_s0 --seed 0
+ddqn_s0 --seed 0 --double
+ddqn_lrdecay_s0 --seed 0 --double --lr-schedule 0:1,4000000:0.25

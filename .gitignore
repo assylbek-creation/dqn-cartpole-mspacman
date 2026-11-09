@@ -8,3 +8,8 @@ logs/*
 .DS_Store
 # course handout (not redistributed)
 mlds_assignment2.pdf
+# keep the networks used for the reported evaluations
+!results/**/selected.pt
+!results/**/final.pt
+results/**/snapshots/
+results/**/probe_states.npy
